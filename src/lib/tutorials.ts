@@ -65,7 +65,7 @@ export function chapterSeconds(at: string): number {
 export const tutorials: readonly Tutorial[] = [
   {
     number: "01",
-    videoId: "Jw6y4KZ1kdc",
+    videoId: "kPMCED2XUIM",
     title: "Welcome to the Studio",
     tagline: "From an idea on screen to light on your desk.",
     summary: "A first look at Design Studio for FastLED: what it makes, how a pattern travels from the graph to real LEDs, and the four tabs you will use in every project. No hardware needed to follow along.",
@@ -85,7 +85,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "02",
-    videoId: "YT2hGT1LuTo",
+    videoId: "EXyPbc8EXE0",
     title: "Your First Pattern",
     tagline: "Two nodes, one wire, and your LEDs are dancing.",
     summary: "Start with Juggle, read the graph from left to right, change its settings, and splice two effects into the wire. By the end you have a complete pattern and the shape every later project grows from.",
@@ -106,7 +106,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "03",
-    videoId: "v64zzRn4R2g",
+    videoId: "uGGjHukJRGo",
     title: "Reading the Graph",
     tagline: "Colours, ports and wires: the language of the canvas.",
     summary: "Learn to read any graph at a glance: what a node’s colour means, which wires fit which ports, how to find nodes fast, and how the Checks drawer and Help keep you on track.",
@@ -128,7 +128,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "04",
-    videoId: "h491GOIY9PA",
+    videoId: "uSlbEwG81MQ",
     title: "Colour and Palettes",
     tagline: "Give your lights a mood.",
     summary: "How an LED makes colour, why the Studio thinks in hue, saturation and brightness, and four ways to choose a palette: the built-in menu, Harmony Palette, Custom Palette and Palette from Image. Finish with colour that drifts on its own.",
@@ -149,7 +149,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "05",
-    videoId: "KCgllVgMBXI",
+    videoId: "PsQZ2sZ4Igs",
     title: "Layering Effects",
     tagline: "Fold, smear, mix and mask.",
     summary: "Chain effects to turn a simple pattern into something rich. Build a kaleidoscope with Mirror and Trails, see why the order of effects matters, then combine two patterns with Blend and cut one to shape with a mask.",
@@ -170,7 +170,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "06",
-    videoId: "GPp4QJ-APj8",
+    videoId: "Vcslu_bGM2E",
     title: "Bringing Patterns to Life",
     tagline: "Let numbers move your controls for you.",
     summary: "Signals are numbers that change over time. Use Wave and Noise LFO to animate any control, shape them with Min, Max, Map Range and Smooth, and drive several controls from one source so everything moves together.",
@@ -192,7 +192,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "07",
-    videoId: "1jckN8PujNE",
+    videoId: "NI7dllnYTCg",
     title: "Sound to Light",
     tagline: "Make your LEDs listen.",
     summary: "See how the Studio hears: the FFT Analyzer splits sound into bass, mids and treble, and Beat Detect catches every beat. Start from a Quick recipe, wire sound into your own pattern, tune it, then move the microphone onto the board.",
@@ -214,7 +214,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "08",
-    videoId: "5XtBs-oAc4k",
+    videoId: "2ewRDvVmKqs",
     title: "Your Hardware Workbench",
     tagline: "Tell the Studio exactly what is on your desk.",
     summary: "Set up the Hardware tab: choose the exact board, check its pinout, match your LEDs’ chipset, colour order, size and serpentine wiring, then let the pin picker steer you to safe pins.",
@@ -236,7 +236,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "09",
-    videoId: "pRcz0gv5X24",
+    videoId: "GIBdgR4QOEI",
     title: "Knobs, Buttons and Encoders",
     tagline: "Put your hands on the light.",
     summary: "Physical controls are parts on the bench and wires on the graph. Add a brightness knob, try the Dimmer and Blackout starter, step through patterns with an encoder, and bundle many controls with Player Controls.",
