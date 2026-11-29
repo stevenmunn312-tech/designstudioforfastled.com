@@ -258,7 +258,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "10",
-    videoId: "OCapv8nPt4I",
+    videoId: "T3UgtwfYYzg",
     title: "Power and the Build Diagram",
     tagline: "Wire it right the first time.",
     summary: "Work out how much current your LEDs need, set the board’s power cap, then follow the Build Diagram from pin to pixel: data through a level shifter, power through fuses, and one shared ground. Finish with power injection, the parts list, and printable build sheets.",
@@ -281,7 +281,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "11",
-    videoId: "EHTn01G2ORo",
+    videoId: "UbslB4UM9Ps",
     title: "Upload, Wiring Test and Live Stream",
     tagline: "From preview to real light.",
     summary: "Meet the build tools, check readiness and capacity, prove your wiring with the Wiring Test, then upload. Finish with Live Stream for instant feedback while you design, and the tools for when something goes wrong.",
@@ -305,7 +305,7 @@ export const tutorials: readonly Tutorial[] = [
   },
   {
     number: "12",
-    videoId: "3p9Q_1fWb4E",
+    videoId: "y6xJd9f_-7k",
     title: "Save, Share and Perform",
     tagline: "Keep what you make, and show it off.",
     summary: "Turn a patch into a reusable group, save it to the Pattern Library and organise your shelves. Share projects safely, perform on Stage, record the preview, and see where to go next.",
