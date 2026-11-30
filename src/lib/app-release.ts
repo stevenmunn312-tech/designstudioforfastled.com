@@ -1,5 +1,5 @@
 const REPO = "stevenmunn312-tech/Design-Studio-for-FastLED";
-const VERSION = "1.0.4";
+const VERSION = "1.0.5";
 const STORE_URL = "https://apps.microsoft.com/detail/9NS90B1TWTC9";
 const RELEASE_BASE = `https://github.com/${REPO}/releases/download/v${VERSION}`;
 
@@ -12,15 +12,16 @@ export const hardwareDocs = {
 
 export const appRelease = {
   version: VERSION,
-  releasedOn: "November 28, 2026",
+  releasedOn: "December 1, 2026",
   releasesUrl: `https://github.com/${REPO}/releases`,
   releaseUrl: `https://github.com/${REPO}/releases/tag/v${VERSION}`,
   sourceUrl: `https://github.com/${REPO}`,
   highlights: [
-    "The first stable release. Every project, pattern and share link saved by 1.0 opens in every later version. Some 0.8 nodes were renamed and do not carry over.",
-    "Builds on a default Windows install: ESP32, Pico, Teensy and STM32 boards build and upload with long paths off, and a broken-off first download retries by itself.",
-    "A Debug node for bench-testing one part, audio sources you can switch while the board runs, LED previews that show the light the LEDs give off, and a faster editor.",
+    "An online parts library: new hardware parts appear on the Hardware shelf and download without an app update.",
+    "More hardware: 12 V addressable LEDs, more LED products and supplies, a protected power switch, switched supply banks, and exact profiles for about fifty more boards.",
+    "Upload asks an ESP32 board what chip it is before building, so a wrong board choice is caught in seconds, not at the end of a build.",
   ],
+
 };
 
 export type DownloadTargetId = "windows" | "macos" | "linux";
