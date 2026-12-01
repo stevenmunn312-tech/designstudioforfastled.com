@@ -189,9 +189,8 @@ export class JuggleLoopCompositor {
 /**
  * Render one seamless lap as FRAME_COUNT PNGs.
  *
- * Discards whole laps until the evaluator state — the Trails buffer and
- * Juggle's phase — reaches a fixed point and so becomes a pure
- * function of loop phase. That is what makes frame 0 and the frame the video
+ * Discards whole laps until the evaluator state (Juggle's phase) reaches a
+ * fixed point and so becomes a pure function of loop phase. That is what makes frame 0 and the frame the video
  * wraps to identical rather than merely similar.
  *
  * The returned SeamReport is the proof: it re-evaluates phase 0 of the lap

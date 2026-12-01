@@ -1,8 +1,7 @@
 "use client";
 
 import { createPatternRunner, loadEngine } from "@/lib/app-engine/pattern-runner";
-import type { Frame, GroupRegistry } from "@/lib/app-engine/engine";
-import type { StudioEdge, StudioNode } from "@/lib/evaluator/state/graphStore";
+import type { Frame, GroupRegistry, StudioEdge, StudioNode } from "@/lib/app-engine/engine";
 
 // Client-side capture of a short looping WebM for a pattern that already
 // exists on the site (no Design Studio app involved) — used to backfill a

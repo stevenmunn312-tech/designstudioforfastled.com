@@ -10,8 +10,8 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { AudioEngine, type AudioData } from "@/lib/evaluator/audio/audioEngine";
-import type { SpectrumVisualizerMode } from "@/lib/evaluator/preview/spectrumVisualizerModes";
+import { AudioEngine, type AudioData } from "@/lib/audio-engine";
+import type { SpectrumVisualizerMode } from "@/lib/app-engine/audio";
 import type { AudioSignal } from "@/lib/app-engine/engine";
 
 /** The app's AudioSignal, field for field what the app's evaluator reads. */

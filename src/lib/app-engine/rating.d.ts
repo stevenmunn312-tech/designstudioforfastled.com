@@ -1,8 +1,7 @@
 // Types for rating.js, the app's Studio Score bundled by
 // scripts/app-sync/sync.mjs. Declared by hand because esbuild emits no types;
 // keep in step with scripts/app-sync/rating-entry.ts.
-import type { Frame, GroupRegistry } from "./engine";
-import type { StudioEdge, StudioNode } from "@/lib/evaluator/state/graphStore";
+import type { Frame, GroupRegistry, StudioEdge, StudioNode } from "./engine";
 
 export type PatternIntent = "ambient" | "showpiece" | "accent" | "audio-reactive" | "static-utility";
 export type PatternVerdict = "exceptional" | "strong" | "promising" | "needs-work" | "fundamentally-weak";

@@ -1,8 +1,52 @@
 // Types for engine.js, the app's preview engine bundled by
 // scripts/app-sync/sync.mjs. Declared by hand because esbuild emits no types;
 // keep in step with scripts/app-sync/engine-entry.ts.
-import type { StudioEdge, StudioNode } from "@/lib/evaluator/state/graphStore";
-import type { AudioOverride } from "@/lib/evaluator/state/graphEvaluator";
+
+/** A node as a saved pattern file stores it: the app's graph node, reduced to
+ *  the fields the engine reads. */
+export interface StudioNodeData extends Record<string, unknown> {
+  label: string;
+  nodeType: string;
+  category: string;
+  properties: Record<string, unknown>;
+}
+
+export interface StudioNode {
+  id: string;
+  data: StudioNodeData;
+  position?: { x: number; y: number };
+  type?: string;
+  [key: string]: unknown;
+}
+
+export interface StudioEdge {
+  id: string;
+  source: string;
+  target: string;
+  sourceHandle?: string | null;
+  targetHandle?: string | null;
+  [key: string]: unknown;
+}
+
+/** Audio values fed to reactive nodes in place of the app's live mic store. */
+export interface AudioOverride {
+  active: boolean;
+  micActive: boolean;
+  nativeFastLed?: boolean;
+  beat?: boolean;
+  bpm?: number;
+  bass?: number;
+  mids?: number;
+  treble?: number;
+  micBass: number;
+  micMids: number;
+  micTreble: number;
+  spectrum: number[];
+  detectorSpectrum: number[];
+  /** Whether the override itself counts as an audio connection, so an unwired
+   *  analysis node still reads it. */
+  implicitConnection?: boolean;
+}
 
 export type RGB = { r: number; g: number; b: number };
 /** Row-major [y][x]. */

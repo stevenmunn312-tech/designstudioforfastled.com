@@ -5,7 +5,7 @@ import { useRef, type ChangeEvent, type CSSProperties, type ReactNode } from "re
 import {
   nextSpectrumVisualizerMode,
   spectrumVisualizerLabel,
-} from "@/lib/evaluator/preview/spectrumVisualizerModes";
+} from "@/lib/app-engine/audio";
 import { useAudioDock } from "@/lib/audio-dock";
 import {
   IconAdd,

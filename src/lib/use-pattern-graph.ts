@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { sharedPatternGraph } from "@/lib/shared-pattern";
-import type { StudioEdge, StudioNode } from "@/lib/evaluator/state/graphStore";
-import type { GroupRegistry } from "@/lib/evaluator/state/graphEvaluator";
+import type { GroupRegistry, StudioEdge, StudioNode } from "@/lib/app-engine/engine";
 
 export type LoadedGraph = { nodes: StudioNode[]; edges: StudioEdge[]; groups: GroupRegistry };
 

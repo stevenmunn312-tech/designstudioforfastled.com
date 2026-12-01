@@ -24,7 +24,8 @@ path as the first argument. Commit everything it writes.
 | `src/lib/app-engine/engine.js` | The app's evaluator (`evaluateGraphFull`) plus its WebGL and 2D LED renderers, bundled with the app's own esbuild. |
 | `src/lib/app-engine/rating.js` | The app's Studio Score judgement (`assessPattern`) and trust check (`patternNeedsTrust`), from `rating-entry.ts`. It carries the app's graph diagnostics, which roughly double its size, so only the review page loads it. |
 | `src/lib/app-engine/codeSandbox.worker.js` | The app's Code-node sandbox worker, which both bundles spawn. |
-| `src/lib/app-engine/audio.js` | The app's mic/track analysis (`FastLedAudioAnalyzer`, channel levels). The site's `AudioEngine` captures audio and runs this on every frame, so patterns get the app's full signal: bands, beat, spectrum, channel levels, and the Vibe, Song Structure and Pitch payloads. |
+| `src/lib/app-engine/audio.js` | The app's mic/track analysis (`FastLedAudioAnalyzer`, channel levels). The site's `AudioEngine` captures audio and runs this on every frame, so patterns get the app's full signal: bands, beat, spectrum, channel levels, and the Vibe, Song Structure and Pitch payloads. It also carries the audio dock's spectrum visualiser modes. |
+| `src/lib/app-engine/ANIMARTRIX-LICENSE.md` | The licence of the AnimARTrix code inside `engine.js` and `rating.js` (CC BY-NC-SA 4.0), copied from the app. |
 | `src/lib/built-in-patterns.json` | Catalogue of the app's `BUNDLED_PATTERNS`: title, generated description, tags (category plus "best on" forms) and three accent colours sampled from a render. |
 | `public/pattern-files/built-in/*.fastled-pattern.json` | One file per built-in pattern, in the same `{ name, subgraph, groups }` shape the app's share produces. The preview fetches it and visitors download it. |
 
@@ -71,13 +72,12 @@ read the root graph, which a shared pattern does not have.
 - The dev-only hero-loop renderer (`src/lib/hero-loop/`) draws through the
   engine too; see [hero-loop-render.md](hero-loop-render.md).
 
-## The older copy
+## Site-owned pieces
 
-`src/lib/evaluator/` is the older hand-vendored copy. Nothing renders with it
-any more: at runtime the site uses only its audio capture
-(`audio/audioEngine.ts`, which runs the app's analysis from `audio.js`) and
-spectrum modes. The rest is reached only for the shared node, edge and audio
-types, and could go once those move beside `engine.d.ts`.
+The site keeps no copy of the app's evaluator. What it owns itself:
 
-The gallery's trust check is `src/lib/pattern-trust.ts`, synchronous so it
-can ask before the engine has loaded. Keep its list in step with the app's.
+- `src/lib/audio-engine.ts`: microphone and local-track capture. It runs the
+  app's analysis from `audio.js` on each frame.
+- The node, edge and audio types in `engine.d.ts`, declared by hand.
+- The gallery's trust check, `src/lib/pattern-trust.ts`. It is synchronous so
+  it can ask before the engine has loaded. Keep its list in step with the app's.

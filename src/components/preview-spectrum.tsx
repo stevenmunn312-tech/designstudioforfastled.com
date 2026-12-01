@@ -1,14 +1,14 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AudioEngine } from '@/lib/evaluator/audio/audioEngine'
+import { AudioEngine } from '@/lib/audio-engine'
 import {
   SPECTRUM_VISUALIZER_STYLES,
   resampleSpectrum,
   spectrumVisualizerLabel,
   type SpectrumVisualizerMode,
   type SpectrumVisualizerStyle,
-} from '@/lib/evaluator/preview/spectrumVisualizerModes'
+} from '@/lib/app-engine/audio'
 
 // Ported from the app's components/Preview/PreviewSpectrum.tsx. The drawing
 // routines below are kept verbatim so the site's Stage deck and the app's

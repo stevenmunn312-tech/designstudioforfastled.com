@@ -17,10 +17,3 @@
 - [Syncing patterns and previews from the app](devel/app-sync.md) — the script
   that pulls the app's built-in library, evaluator and LED renderers into the
   site, what it writes, and how the gallery and detail pages use it.
-
-## Development plans
-
-- [Live preview: remaining work](devel/plans/live-preview-remaining-work.md)
-  — handoff for the live-evaluation/gallery-preview feature: what's shipped,
-  what's next (audio input, automated ratings, the app release, and the
-  evaluator's vendored-copy debt).

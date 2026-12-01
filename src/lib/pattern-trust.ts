@@ -1,5 +1,4 @@
-import type { GroupRegistry } from "@/lib/app-engine/engine";
-import type { StudioNode } from "@/lib/evaluator/state/graphStore";
+import type { GroupRegistry, StudioNode } from "@/lib/app-engine/engine";
 
 // Formula Pattern, Field Formula and Expression compile through a restricted
 // expression parser that structurally cannot reach globalThis, fetch, or the

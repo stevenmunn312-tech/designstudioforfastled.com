@@ -1,4 +1,4 @@
-import type { StudioEdge, StudioNode } from "@/lib/evaluator/state/graphStore";
+import type { StudioEdge, StudioNode } from "@/lib/app-engine/engine";
 
 // Schedule and period arithmetic for the "Live authoring" hero loop: a Juggle
 // patch whose `count` slider is dragged 1 → 8 → 1, rendered as a video that
