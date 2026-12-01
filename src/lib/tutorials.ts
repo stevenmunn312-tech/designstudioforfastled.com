@@ -173,7 +173,7 @@ export const tutorials: readonly Tutorial[] = [
     videoId: "Vcslu_bGM2E",
     title: "Bringing Patterns to Life",
     tagline: "Let numbers move your controls for you.",
-    summary: "Signals are numbers that change over time. Use Wave and Noise LFO to animate any control, shape them with Min, Max, Map Range and Smooth, and drive several controls from one source so everything moves together.",
+    summary: "Signals are numbers that change over time. Use Wave and Noise LFO to animate any control, shape them with Clamp, Map Range and Smooth, and drive several controls from one source so everything moves together.",
     learn: [
       "What a signal is",
       "Wave versus Noise LFO",

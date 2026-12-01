@@ -1,14 +1,19 @@
 import { evaluateGraph, type Frame, type GroupRegistry, type AudioOverride } from "./state/graphEvaluator";
 import type { StudioNode, StudioEdge } from "./state/graphStore";
 
-// Custom Formula / Field Formula compile through a restricted expression
-// parser (formulaLang.ts) that structurally cannot reach globalThis, fetch,
-// or the DOM. Code is genuine arbitrary JavaScript, isolated in a Web Worker
-// (codeSandbox.worker.ts). Either way, the site must never auto-execute any
-// of the three for a public, anonymous upload — the app's own model requires
-// an explicit local "Trust and run" before running untrusted content, and a
-// community gallery has no equivalent trust relationship by default.
-const UNTRUSTED_NODE_TYPES = new Set(["CustomFormula", "FieldFormula", "Code"]);
+// Formula Pattern, Field Formula and Expression compile through a restricted
+// expression parser (formulaLang.ts) that structurally cannot reach
+// globalThis, fetch, or the DOM. Code is genuine arbitrary JavaScript,
+// isolated in a Web Worker (codeSandbox.worker.ts). Either way, the site must
+// never auto-execute any of them for a public, anonymous upload — the app's
+// own model requires an explicit local "Trust and run" before running
+// untrusted content, and a community gallery has no equivalent trust
+// relationship by default.
+//
+// Keep in step with TRUST_GATED_NODE_TYPES in the app's
+// src/state/patterns/patternTrust.ts. CustomFormula is Formula Pattern's
+// pre-1.0 name, kept for uploads saved before the rename.
+const UNTRUSTED_NODE_TYPES = new Set(["FormulaPattern", "FieldFormula", "Expression", "Code", "CustomFormula"]);
 
 function nodeTypesOf(nodes: StudioNode[]): Iterable<string> {
   return nodes.map((node) => node.data?.nodeType ?? "");
