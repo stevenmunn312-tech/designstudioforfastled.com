@@ -19,7 +19,13 @@
           "properties": {
             "sourceId": "kind:decoder"
           },
-          "inputs": [],
+          "inputs": [
+            {
+              "id": "select",
+              "label": "Source",
+              "dataType": "float"
+            }
+          ],
           "outputs": [
             {
               "id": "audio",
@@ -141,14 +147,14 @@
           "category": "show",
           "properties": {
             "patternIds": [
-              "group-1794671035313",
-              "group-1794671035314",
-              "group-1794671035315",
-              "group-1794671035316",
-              "group-1794671035317",
-              "group-1794671035318",
-              "group-1794671035319",
-              "group-1794671035320"
+              "group-1796091969352",
+              "group-1796091969353",
+              "group-1796091969354",
+              "group-1796091969355",
+              "group-1796091969356",
+              "group-1796091969357",
+              "group-1796091969358",
+              "group-1796091969359"
             ],
             "patternSections": {}
           },
@@ -323,7 +329,7 @@
           "category": "output",
           "properties": {
             "form": "strip",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 16,
             "height": 16,
             "ledCount": 150,
@@ -335,7 +341,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 1,
             "dataLanes": 1,
@@ -822,6 +828,9 @@
             "in6Pin": 21,
             "in7Pin": 22,
             "in8Pin": 23,
+            "mainsVac": "230",
+            "breakerA": 0,
+            "breakerCurve": "Not declared",
             "assignedPins": {
               "in2Pin": 7,
               "in3Pin": 8,
@@ -895,8 +904,10 @@
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "profileId": "espressif-esp32-s3-devkitc-1",
             "ledDriver": "auto",
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -1097,7 +1108,7 @@
       }
     ],
     "graphData": {
-      "group-1794671035313": {
+      "group-1796091969352": {
         "nodes": [
           {
             "id": "audio-in",
@@ -1682,7 +1693,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.12,
+                "min": 0.15,
                 "max": 0.3
               },
               "inputs": [
@@ -1724,7 +1735,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.12,
+                "inMin": 0.15,
                 "inMax": 0.3,
                 "outMin": 1,
                 "outMax": 1.45,
@@ -1815,8 +1826,8 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.02,
-                "max": 0.2
+                "min": 0,
+                "max": 0.3
               },
               "inputs": [
                 {
@@ -1857,9 +1868,9 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.02,
-                "inMax": 0.2,
-                "outMin": 0.35,
+                "inMin": 0,
+                "inMax": 0.3,
+                "outMin": 0.05,
                 "outMax": 1,
                 "clampOutput": false
               },
@@ -2181,7 +2192,7 @@
           }
         ]
       },
-      "group-1794671035314": {
+      "group-1796091969353": {
         "nodes": [
           {
             "id": "help-1784221379370-target",
@@ -2243,12 +2254,7 @@
                   "dataType": "frame"
                 }
               ]
-            },
-            "measured": {
-              "width": 240,
-              "height": 796
-            },
-            "selected": false
+            }
           },
           {
             "id": "help-1784221379370-fft-auto",
@@ -2291,12 +2297,7 @@
                   "dataType": "float"
                 }
               ]
-            },
-            "measured": {
-              "width": 240,
-              "height": 348
-            },
-            "selected": false
+            }
           },
           {
             "id": "help-1784221379370-palette-paletteIn-1",
@@ -2320,12 +2321,7 @@
                   "dataType": "palette"
                 }
               ]
-            },
-            "measured": {
-              "width": 240,
-              "height": 153
-            },
-            "selected": false
+            }
           },
           {
             "id": "BeatDetect-1784221478119",
@@ -2362,11 +2358,6 @@
                   "dataType": "float"
                 }
               ]
-            },
-            "selected": false,
-            "measured": {
-              "width": 240,
-              "height": 233
             }
           },
           {
@@ -2561,7 +2552,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.12,
+                "min": 0.15,
                 "max": 0.3
               },
               "inputs": [
@@ -2603,7 +2594,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.12,
+                "inMin": 0.15,
                 "inMax": 0.3,
                 "outMin": 1,
                 "outMax": 1.45,
@@ -2694,8 +2685,8 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.02,
-                "max": 0.2
+                "min": 0,
+                "max": 0.3
               },
               "inputs": [
                 {
@@ -2736,9 +2727,9 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.02,
-                "inMax": 0.2,
-                "outMin": 0.35,
+                "inMin": 0,
+                "inMax": 0.3,
+                "outMin": 0.05,
                 "outMax": 1,
                 "clampOutput": false
               },
@@ -2990,7 +2981,7 @@
           }
         ]
       },
-      "group-1794671035315": {
+      "group-1796091969354": {
         "nodes": [
           {
             "id": "p10-in",
@@ -3030,7 +3021,7 @@
               "properties": {
                 "bands": 24,
                 "gain": 1.12,
-                "smoothing": 0.82
+                "smoothing": 0.72
               },
               "inputs": [
                 {
@@ -3099,43 +3090,56 @@
             }
           },
           {
-            "id": "p10-hsv",
+            "id": "p10-harmony",
             "type": "studioNode",
             "position": {
               "x": -180,
               "y": 500
             },
             "data": {
-              "label": "HSV to RGB",
-              "nodeType": "HSVToRGB",
+              "label": "Harmony Palette",
+              "nodeType": "HarmonyPalette",
               "category": "color",
               "properties": {
-                "h": 0,
-                "s": 0.82,
-                "v": 1
+                "hue": 200,
+                "harmony": "analogous",
+                "saturation": 0.82,
+                "value": 1,
+                "spread": 1,
+                "shade": 0
               },
               "inputs": [
                 {
-                  "id": "h",
-                  "label": "H",
+                  "id": "hue",
+                  "label": "Hue (°)",
                   "dataType": "float"
                 },
                 {
-                  "id": "s",
-                  "label": "S",
+                  "id": "saturation",
+                  "label": "Saturation (0–1)",
                   "dataType": "float"
                 },
                 {
-                  "id": "v",
-                  "label": "V",
+                  "id": "value",
+                  "label": "Brightness (0–1)",
+                  "dataType": "float"
+                },
+                {
+                  "id": "spread",
+                  "label": "Spread (0–1)",
+                  "dataType": "float"
+                },
+                {
+                  "id": "shade",
+                  "label": "Shade (0–1)",
                   "dataType": "float"
                 }
               ],
               "outputs": [
                 {
-                  "id": "color",
-                  "label": "Color",
-                  "dataType": "color"
+                  "id": "palette",
+                  "label": "Palette",
+                  "dataType": "palette"
                 }
               ]
             }
@@ -3301,10 +3305,7 @@
               "properties": {
                 "particleType": "fireworks",
                 "rate": 0.34,
-                "decay": 0.88,
-                "r": 100,
-                "g": 200,
-                "b": 255
+                "decay": 0.88
               },
               "inputs": [
                 {
@@ -3313,9 +3314,34 @@
                   "dataType": "float"
                 },
                 {
-                  "id": "color",
-                  "label": "Color",
-                  "dataType": "color"
+                  "id": "decay",
+                  "label": "Decay",
+                  "dataType": "float"
+                },
+                {
+                  "id": "paletteIn",
+                  "label": "Palette",
+                  "dataType": "palette"
+                },
+                {
+                  "id": "size",
+                  "label": "Size",
+                  "dataType": "float"
+                },
+                {
+                  "id": "spread",
+                  "label": "Spread",
+                  "dataType": "float"
+                },
+                {
+                  "id": "gravity",
+                  "label": "Gravity",
+                  "dataType": "float"
+                },
+                {
+                  "id": "bounce",
+                  "label": "Bounce",
+                  "dataType": "float"
                 }
               ],
               "outputs": [
@@ -3340,20 +3366,22 @@
               "category": "pattern",
               "properties": {
                 "speed": 0.22,
-                "count": 58,
-                "r": 255,
-                "g": 255,
-                "b": 255
+                "count": 58
               },
               "inputs": [
                 {
-                  "id": "color",
-                  "label": "Color",
-                  "dataType": "color"
+                  "id": "paletteIn",
+                  "label": "Palette",
+                  "dataType": "palette"
                 },
                 {
                   "id": "speed",
                   "label": "Speed",
+                  "dataType": "float"
+                },
+                {
+                  "id": "count",
+                  "label": "Count",
                   "dataType": "float"
                 }
               ],
@@ -3498,8 +3526,38 @@
                   "dataType": "float"
                 }
               ]
+            }
+          },
+          {
+            "id": "smooth-p10-fft-bass-pulse",
+            "type": "studioNode",
+            "position": {
+              "x": -580,
+              "y": 290
             },
-            "selected": false
+            "data": {
+              "label": "Smooth",
+              "nodeType": "Smooth",
+              "category": "math",
+              "properties": {
+                "response": 0.08,
+                "fall": 0.25
+              },
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "dataType": "float"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "dataType": "float"
+                }
+              ]
+            }
           },
           {
             "id": "smooth-p10-fft-mids",
@@ -3529,8 +3587,38 @@
                   "dataType": "float"
                 }
               ]
+            }
+          },
+          {
+            "id": "smooth-p10-fft-mids-pulse",
+            "type": "studioNode",
+            "position": {
+              "x": -580,
+              "y": 290
             },
-            "selected": false
+            "data": {
+              "label": "Smooth",
+              "nodeType": "Smooth",
+              "category": "math",
+              "properties": {
+                "response": 0.08,
+                "fall": 0.25
+              },
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "dataType": "float"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "dataType": "float"
+                }
+              ]
+            }
           },
           {
             "id": "smooth-p10-fft-treble",
@@ -3560,8 +3648,38 @@
                   "dataType": "float"
                 }
               ]
+            }
+          },
+          {
+            "id": "smooth-p10-fft-treble-pulse",
+            "type": "studioNode",
+            "position": {
+              "x": -580,
+              "y": 190
             },
-            "selected": false
+            "data": {
+              "label": "Smooth",
+              "nodeType": "Smooth",
+              "category": "math",
+              "properties": {
+                "response": 0.08,
+                "fall": 0.25
+              },
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "dataType": "float"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "dataType": "float"
+                }
+              ]
+            }
           },
           {
             "id": "p10-cascade-speed-half",
@@ -3722,7 +3840,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.12,
+                "min": 0.15,
                 "max": 0.3
               },
               "inputs": [
@@ -3764,7 +3882,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.12,
+                "inMin": 0.15,
                 "inMax": 0.3,
                 "outMin": 1,
                 "outMax": 1.45,
@@ -3855,8 +3973,8 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.02,
-                "max": 0.2
+                "min": 0,
+                "max": 0.3
               },
               "inputs": [
                 {
@@ -3897,9 +4015,9 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.02,
-                "inMax": 0.2,
-                "outMin": 0.35,
+                "inMin": 0,
+                "inMax": 0.3,
+                "outMin": 0.05,
                 "outMax": 1,
                 "clampOutput": false
               },
@@ -4016,8 +4134,8 @@
             "id": "p10-e6",
             "source": "p10-hue",
             "sourceHandle": "hue",
-            "target": "p10-hsv",
-            "targetHandle": "h",
+            "target": "p10-harmony",
+            "targetHandle": "hue",
             "type": "glowEdge",
             "reconnectable": "target"
           },
@@ -4050,7 +4168,7 @@
           },
           {
             "id": "p10-e10",
-            "source": "smooth-p10-fft-bass",
+            "source": "smooth-p10-fft-bass-pulse",
             "sourceHandle": "result",
             "target": "p10-cascade",
             "targetHandle": "bass",
@@ -4059,7 +4177,7 @@
           },
           {
             "id": "p10-e11",
-            "source": "smooth-p10-fft-mids",
+            "source": "smooth-p10-fft-mids-pulse",
             "sourceHandle": "result",
             "target": "p10-cascade",
             "targetHandle": "mids",
@@ -4068,7 +4186,7 @@
           },
           {
             "id": "p10-e12",
-            "source": "smooth-p10-fft-treble",
+            "source": "smooth-p10-fft-treble-pulse",
             "sourceHandle": "result",
             "target": "p10-cascade",
             "targetHandle": "treble",
@@ -4113,19 +4231,19 @@
           },
           {
             "id": "p10-e17",
-            "source": "p10-hsv",
-            "sourceHandle": "color",
+            "source": "p10-harmony",
+            "sourceHandle": "palette",
             "target": "p10-particles",
-            "targetHandle": "color",
+            "targetHandle": "paletteIn",
             "type": "glowEdge",
             "reconnectable": "target"
           },
           {
             "id": "p10-e18",
-            "source": "p10-hsv",
-            "sourceHandle": "color",
+            "source": "p10-harmony",
+            "sourceHandle": "palette",
             "target": "p10-stars",
-            "targetHandle": "color",
+            "targetHandle": "paletteIn",
             "type": "glowEdge",
             "reconnectable": "target"
           },
@@ -4187,6 +4305,18 @@
             }
           },
           {
+            "id": "smooth-p10-fft-bass-pulse-in",
+            "source": "p10-fft",
+            "sourceHandle": "bass",
+            "target": "smooth-p10-fft-bass-pulse",
+            "targetHandle": "value",
+            "type": "glowEdge",
+            "reconnectable": "target",
+            "style": {
+              "stroke": "#9aa0a6"
+            }
+          },
+          {
             "id": "edge-smooth-p10-fft-mids-in",
             "source": "p10-fft",
             "sourceHandle": "mids",
@@ -4199,10 +4329,34 @@
             }
           },
           {
+            "id": "smooth-p10-fft-mids-pulse-in",
+            "source": "p10-fft",
+            "sourceHandle": "mids",
+            "target": "smooth-p10-fft-mids-pulse",
+            "targetHandle": "value",
+            "type": "glowEdge",
+            "reconnectable": "target",
+            "style": {
+              "stroke": "#9aa0a6"
+            }
+          },
+          {
             "id": "edge-smooth-p10-fft-treble-in",
             "source": "p10-fft",
             "sourceHandle": "treble",
             "target": "smooth-p10-fft-treble",
+            "targetHandle": "value",
+            "type": "glowEdge",
+            "reconnectable": "target",
+            "style": {
+              "stroke": "#9aa0a6"
+            }
+          },
+          {
+            "id": "smooth-p10-fft-treble-pulse-in",
+            "source": "p10-fft",
+            "sourceHandle": "treble",
+            "target": "smooth-p10-fft-treble-pulse",
             "targetHandle": "value",
             "type": "glowEdge",
             "reconnectable": "target",
@@ -4320,7 +4474,7 @@
           }
         ]
       },
-      "group-1794671035316": {
+      "group-1796091969355": {
         "nodes": [
           {
             "id": "audio-in",
@@ -4485,16 +4639,16 @@
                 "injectionMode": "Both",
                 "flowMode": "Morphing 2D",
                 "independentAxes": true,
-                "xSpeed": 0.08,
+                "xSpeed": 0.3,
                 "xStrength": 0.94,
                 "xScale": 0.31,
-                "ySpeed": 0.14,
+                "ySpeed": 0.5,
                 "yStrength": 0.86,
                 "yScale": 0.44,
                 "displacement": 2.8,
-                "endpointSpeed": 0.32,
-                "colorSpeed": 0.07,
-                "trailLength": 12.8303,
+                "endpointSpeed": 1,
+                "colorSpeed": 0.2,
+                "trailLength": 2.5,
                 "palette": "aurora",
                 "seed": 1482
               },
@@ -4711,7 +4865,7 @@
               "properties": {
                 "delayFrames": 4,
                 "fade": 0.08,
-                "amount": 0.46,
+                "amount": 0.3,
                 "blendMode": "screen",
                 "feedbackTransform": "translate",
                 "offsetX": 0.55,
@@ -4753,6 +4907,76 @@
                 {
                   "id": "scale",
                   "label": "Scale",
+                  "dataType": "float"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "frame",
+                  "label": "Frame",
+                  "dataType": "frame"
+                }
+              ]
+            }
+          },
+          {
+            "id": "contrast",
+            "type": "studioNode",
+            "position": {
+              "x": 1840,
+              "y": 200
+            },
+            "data": {
+              "label": "Gamma",
+              "nodeType": "Gamma",
+              "category": "composite",
+              "properties": {
+                "gamma": 2.4
+              },
+              "inputs": [
+                {
+                  "id": "frame",
+                  "label": "Frame",
+                  "dataType": "frame"
+                },
+                {
+                  "id": "gamma",
+                  "label": "Gamma",
+                  "dataType": "float"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "frame",
+                  "label": "Frame",
+                  "dataType": "frame"
+                }
+              ]
+            }
+          },
+          {
+            "id": "contrast-gain",
+            "type": "studioNode",
+            "position": {
+              "x": 1840,
+              "y": 380
+            },
+            "data": {
+              "label": "Brightness",
+              "nodeType": "BrightnessMod",
+              "category": "composite",
+              "properties": {
+                "brightness": 1.8
+              },
+              "inputs": [
+                {
+                  "id": "frame",
+                  "label": "Frame",
+                  "dataType": "frame"
+                },
+                {
+                  "id": "brightness",
+                  "label": "Brightness",
                   "dataType": "float"
                 }
               ],
@@ -4909,7 +5133,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.12,
+                "min": 0.15,
                 "max": 0.3
               },
               "inputs": [
@@ -4951,7 +5175,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.12,
+                "inMin": 0.15,
                 "inMax": 0.3,
                 "outMin": 1,
                 "outMax": 1.45,
@@ -5042,8 +5266,8 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.02,
-                "max": 0.2
+                "min": 0,
+                "max": 0.3
               },
               "inputs": [
                 {
@@ -5084,9 +5308,9 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.02,
-                "inMax": 0.2,
-                "outMin": 0.35,
+                "inMin": 0,
+                "inMax": 0.3,
+                "outMin": 0.05,
                 "outMax": 1,
                 "clampOutput": false
               },
@@ -5281,6 +5505,24 @@
             "reconnectable": "target"
           },
           {
+            "id": "edge-13-feedback-contrast",
+            "source": "feedback",
+            "sourceHandle": "frame",
+            "target": "contrast",
+            "targetHandle": "frame",
+            "type": "glowEdge",
+            "reconnectable": "target"
+          },
+          {
+            "id": "edge-14-contrast-contrast-gain",
+            "source": "contrast",
+            "sourceHandle": "frame",
+            "target": "contrast-gain",
+            "targetHandle": "frame",
+            "type": "glowEdge",
+            "reconnectable": "target"
+          },
+          {
             "id": "audio-in-out-dynFeatures-audio",
             "source": "audio-in",
             "sourceHandle": "out",
@@ -5317,8 +5559,8 @@
             "reconnectable": "target"
           },
           {
-            "id": "feedback-frame-dynColor-frame",
-            "source": "feedback",
+            "id": "contrast-gain-frame-dynColor-frame",
+            "source": "contrast-gain",
             "sourceHandle": "frame",
             "target": "dynColor",
             "targetHandle": "frame",
@@ -5381,7 +5623,7 @@
           }
         ]
       },
-      "group-1794671035317": {
+      "group-1796091969356": {
         "nodes": [
           {
             "id": "n0",
@@ -5585,10 +5827,7 @@
               "nodeType": "TrebleSparks",
               "category": "pattern",
               "properties": {
-                "density": 0.5,
-                "r": 255,
-                "g": 255,
-                "b": 255
+                "density": 0.5
               },
               "inputs": [
                 {
@@ -5602,9 +5841,14 @@
                   "dataType": "float"
                 },
                 {
-                  "id": "color",
-                  "label": "Color",
-                  "dataType": "color"
+                  "id": "paletteIn",
+                  "label": "Palette",
+                  "dataType": "palette"
+                },
+                {
+                  "id": "audio",
+                  "label": "Audio",
+                  "dataType": "audio"
                 }
               ],
               "outputs": [
@@ -5820,7 +6064,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.12,
+                "min": 0.15,
                 "max": 0.3
               },
               "inputs": [
@@ -5862,7 +6106,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.12,
+                "inMin": 0.15,
                 "inMax": 0.3,
                 "outMin": 1,
                 "outMax": 1.45,
@@ -5953,8 +6197,8 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.02,
-                "max": 0.2
+                "min": 0,
+                "max": 0.3
               },
               "inputs": [
                 {
@@ -5995,9 +6239,9 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.02,
-                "inMax": 0.2,
-                "outMin": 0.7,
+                "inMin": 0,
+                "inMax": 0.3,
+                "outMin": 0.05,
                 "outMax": 1,
                 "clampOutput": false
               },
@@ -6259,7 +6503,7 @@
           }
         ]
       },
-      "group-1794671035318": {
+      "group-1796091969357": {
         "nodes": [
           {
             "id": "f-in",
@@ -6299,7 +6543,7 @@
               "properties": {
                 "bands": 24,
                 "gain": 1.1,
-                "smoothing": 0.84
+                "smoothing": 0.72
               },
               "inputs": [
                 {
@@ -6440,10 +6684,7 @@
               "nodeType": "TrebleSparks",
               "category": "pattern",
               "properties": {
-                "density": 0.46,
-                "r": 180,
-                "g": 220,
-                "b": 255
+                "density": 0.46
               },
               "inputs": [
                 {
@@ -6457,9 +6698,14 @@
                   "dataType": "float"
                 },
                 {
-                  "id": "color",
-                  "label": "Color",
-                  "dataType": "color"
+                  "id": "paletteIn",
+                  "label": "Palette",
+                  "dataType": "palette"
+                },
+                {
+                  "id": "audio",
+                  "label": "Audio",
+                  "dataType": "audio"
                 }
               ],
               "outputs": [
@@ -6467,42 +6713,6 @@
                   "id": "frame",
                   "label": "Frame",
                   "dataType": "frame"
-                }
-              ]
-            }
-          },
-          {
-            "id": "f-sample",
-            "type": "studioNode",
-            "position": {
-              "x": -420,
-              "y": 260
-            },
-            "data": {
-              "label": "Palette Sampler",
-              "nodeType": "PaletteSampler",
-              "category": "color",
-              "properties": {
-                "palette": "rainbow",
-                "t": 0.5
-              },
-              "inputs": [
-                {
-                  "id": "paletteIn",
-                  "label": "Palette",
-                  "dataType": "palette"
-                },
-                {
-                  "id": "t",
-                  "label": "T",
-                  "dataType": "float"
-                }
-              ],
-              "outputs": [
-                {
-                  "id": "color",
-                  "label": "Color",
-                  "dataType": "color"
                 }
               ]
             }
@@ -6598,8 +6808,38 @@
                   "dataType": "float"
                 }
               ]
+            }
+          },
+          {
+            "id": "smooth-f-fft-bass-pulse",
+            "type": "studioNode",
+            "position": {
+              "x": -560,
+              "y": 190
             },
-            "selected": false
+            "data": {
+              "label": "Smooth",
+              "nodeType": "Smooth",
+              "category": "math",
+              "properties": {
+                "response": 0.08,
+                "fall": 0.25
+              },
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "dataType": "float"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "dataType": "float"
+                }
+              ]
+            }
           },
           {
             "id": "smooth-f-fft-mids",
@@ -6629,22 +6869,22 @@
                   "dataType": "float"
                 }
               ]
-            },
-            "selected": false
+            }
           },
           {
-            "id": "smooth-f-fft-treble",
+            "id": "smooth-f-fft-mids-pulse",
             "type": "studioNode",
             "position": {
               "x": -420,
-              "y": 100
+              "y": 190
             },
             "data": {
               "label": "Smooth",
               "nodeType": "Smooth",
               "category": "math",
               "properties": {
-                "response": 0.4
+                "response": 0.08,
+                "fall": 0.25
               },
               "inputs": [
                 {
@@ -6660,8 +6900,38 @@
                   "dataType": "float"
                 }
               ]
+            }
+          },
+          {
+            "id": "smooth-f-fft-treble",
+            "type": "studioNode",
+            "position": {
+              "x": -420,
+              "y": 100
             },
-            "selected": false
+            "data": {
+              "label": "Smooth",
+              "nodeType": "Smooth",
+              "category": "math",
+              "properties": {
+                "response": 0.08,
+                "fall": 0.25
+              },
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "dataType": "float"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "dataType": "float"
+                }
+              ]
+            }
           },
           {
             "id": "dynFeatures",
@@ -6785,7 +7055,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.12,
+                "min": 0.15,
                 "max": 0.3
               },
               "inputs": [
@@ -6827,7 +7097,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.12,
+                "inMin": 0.15,
                 "inMax": 0.3,
                 "outMin": 1,
                 "outMax": 1.45,
@@ -6918,8 +7188,8 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.02,
-                "max": 0.2
+                "min": 0,
+                "max": 0.3
               },
               "inputs": [
                 {
@@ -6960,9 +7230,9 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.02,
-                "inMax": 0.2,
-                "outMin": 0.35,
+                "inMin": 0,
+                "inMax": 0.3,
+                "outMin": 0.05,
                 "outMax": 1,
                 "clampOutput": false
               },
@@ -7050,7 +7320,7 @@
           },
           {
             "id": "f-e3",
-            "source": "smooth-f-fft-bass",
+            "source": "smooth-f-fft-bass-pulse",
             "sourceHandle": "result",
             "target": "f-audioFlow",
             "targetHandle": "bass",
@@ -7059,7 +7329,7 @@
           },
           {
             "id": "f-e4",
-            "source": "smooth-f-fft-mids",
+            "source": "smooth-f-fft-mids-pulse",
             "sourceHandle": "result",
             "target": "f-audioFlow",
             "targetHandle": "mids",
@@ -7103,24 +7373,6 @@
             "reconnectable": "target"
           },
           {
-            "id": "f-e9",
-            "source": "f-poline",
-            "sourceHandle": "palette",
-            "target": "f-sample",
-            "targetHandle": "paletteIn",
-            "type": "glowEdge",
-            "reconnectable": "target"
-          },
-          {
-            "id": "f-e10",
-            "source": "smooth-f-fft-bass",
-            "sourceHandle": "result",
-            "target": "f-sample",
-            "targetHandle": "t",
-            "type": "glowEdge",
-            "reconnectable": "target"
-          },
-          {
             "id": "f-e11",
             "source": "smooth-f-fft-treble",
             "sourceHandle": "result",
@@ -7140,10 +7392,10 @@
           },
           {
             "id": "f-e13",
-            "source": "f-sample",
-            "sourceHandle": "color",
+            "source": "f-poline",
+            "sourceHandle": "palette",
             "target": "f-sparks",
-            "targetHandle": "color",
+            "targetHandle": "paletteIn",
             "type": "glowEdge",
             "reconnectable": "target"
           },
@@ -7178,10 +7430,34 @@
             }
           },
           {
+            "id": "smooth-f-fft-bass-pulse-in",
+            "source": "f-fft",
+            "sourceHandle": "bass",
+            "target": "smooth-f-fft-bass-pulse",
+            "targetHandle": "value",
+            "type": "glowEdge",
+            "reconnectable": "target",
+            "style": {
+              "stroke": "#9aa0a6"
+            }
+          },
+          {
             "id": "edge-smooth-f-fft-mids-in",
             "source": "f-fft",
             "sourceHandle": "mids",
             "target": "smooth-f-fft-mids",
+            "targetHandle": "value",
+            "type": "glowEdge",
+            "reconnectable": "target",
+            "style": {
+              "stroke": "#9aa0a6"
+            }
+          },
+          {
+            "id": "smooth-f-fft-mids-pulse-in",
+            "source": "f-fft",
+            "sourceHandle": "mids",
+            "target": "smooth-f-fft-mids-pulse",
             "targetHandle": "value",
             "type": "glowEdge",
             "reconnectable": "target",
@@ -7302,7 +7578,7 @@
           }
         ]
       },
-      "group-1794671035319": {
+      "group-1796091969358": {
         "nodes": [
           {
             "id": "audio",
@@ -7602,8 +7878,8 @@
               "nodeType": "WaveSim",
               "category": "field",
               "properties": {
-                "speed": 7,
-                "damping": 0.9925,
+                "speed": 1,
+                "damping": 0.96,
                 "impulse": 2
               },
               "inputs": [
@@ -7859,6 +8135,61 @@
             }
           },
           {
+            "id": "calm",
+            "type": "studioNode",
+            "position": {
+              "x": 120,
+              "y": 200
+            },
+            "data": {
+              "label": "Map Range",
+              "nodeType": "MapRange",
+              "category": "math",
+              "properties": {
+                "value": 0,
+                "inMin": 0.06,
+                "inMax": 0.2,
+                "outMin": 1,
+                "outMax": 0.5,
+                "clampOutput": true
+              },
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "dataType": "float"
+                },
+                {
+                  "id": "inMin",
+                  "label": "In Min",
+                  "dataType": "float"
+                },
+                {
+                  "id": "inMax",
+                  "label": "In Max",
+                  "dataType": "float"
+                },
+                {
+                  "id": "outMin",
+                  "label": "Out Min",
+                  "dataType": "float"
+                },
+                {
+                  "id": "outMax",
+                  "label": "Out Max",
+                  "dataType": "float"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "dataType": "float"
+                }
+              ]
+            }
+          },
+          {
             "id": "blur",
             "type": "studioNode",
             "position": {
@@ -7870,7 +8201,7 @@
               "nodeType": "Blur2D",
               "category": "composite",
               "properties": {
-                "amount": 0.06
+                "amount": 0.5
               },
               "inputs": [
                 {
@@ -8006,7 +8337,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.12,
+                "min": 0.15,
                 "max": 0.3
               },
               "inputs": [
@@ -8048,7 +8379,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.12,
+                "inMin": 0.15,
                 "inMax": 0.3,
                 "outMin": 1,
                 "outMax": 1.45,
@@ -8139,8 +8470,8 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.02,
-                "max": 0.2
+                "min": 0,
+                "max": 0.3
               },
               "inputs": [
                 {
@@ -8181,9 +8512,9 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.02,
-                "inMax": 0.2,
-                "outMin": 0.7,
+                "inMin": 0,
+                "inMax": 0.3,
+                "outMin": 0.05,
                 "outMax": 1,
                 "clampOutput": false
               },
@@ -8432,6 +8763,24 @@
             "reconnectable": "target"
           },
           {
+            "id": "e19",
+            "source": "feat",
+            "sourceHandle": "loudness",
+            "target": "calm",
+            "targetHandle": "value",
+            "type": "glowEdge",
+            "reconnectable": "target"
+          },
+          {
+            "id": "e20",
+            "source": "calm",
+            "sourceHandle": "result",
+            "target": "blur",
+            "targetHandle": "amount",
+            "type": "glowEdge",
+            "reconnectable": "target"
+          },
+          {
             "id": "feat-loudness-dynEnergy-value",
             "source": "feat",
             "sourceHandle": "loudness",
@@ -8523,7 +8872,7 @@
           }
         ]
       },
-      "group-1794671035320": {
+      "group-1796091969359": {
         "nodes": [
           {
             "id": "audio",
@@ -8973,7 +9322,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.12,
+                "min": 0.15,
                 "max": 0.3
               },
               "inputs": [
@@ -9015,7 +9364,7 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.12,
+                "inMin": 0.15,
                 "inMax": 0.3,
                 "outMin": 1,
                 "outMax": 1.45,
@@ -9106,8 +9455,8 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "min": 0.02,
-                "max": 0.2
+                "min": 0,
+                "max": 0.3
               },
               "inputs": [
                 {
@@ -9148,9 +9497,9 @@
               "category": "math",
               "properties": {
                 "value": 0,
-                "inMin": 0.02,
-                "inMax": 0.2,
-                "outMin": 0.35,
+                "inMin": 0,
+                "inMax": 0.3,
+                "outMin": 0.05,
                 "outMax": 1,
                 "clampOutput": false
               },
@@ -9430,47 +9779,48 @@
         "id": "root",
         "name": "Main"
       },
-      "group-1794671035313": {
-        "id": "group-1794671035313",
+      "group-1796091969352": {
+        "id": "group-1796091969352",
         "name": "Aurora Echo Choir",
         "sourcePatternId": "bundled-audio-02"
       },
-      "group-1794671035314": {
-        "id": "group-1794671035314",
+      "group-1796091969353": {
+        "id": "group-1796091969353",
         "name": "Color Trails",
         "sourcePatternId": "bundled-audio-06"
       },
-      "group-1794671035315": {
-        "id": "group-1794671035315",
+      "group-1796091969354": {
+        "id": "group-1796091969354",
         "name": "Mainstage Confetti Singularity",
         "sourcePatternId": "bundled-audio-10"
       },
-      "group-1794671035316": {
-        "id": "group-1794671035316",
+      "group-1796091969355": {
+        "id": "group-1796091969355",
         "name": "Morphing Neon River",
         "sourcePatternId": "bundled-audio-11"
       },
-      "group-1794671035317": {
-        "id": "group-1794671035317",
+      "group-1796091969356": {
+        "id": "group-1796091969356",
         "name": "Percussion Symphony",
         "sourcePatternId": "bundled-audio-12"
       },
-      "group-1794671035318": {
-        "id": "group-1794671035318",
+      "group-1796091969357": {
+        "id": "group-1796091969357",
         "name": "Tidal Glass Meditation",
         "sourcePatternId": "bundled-audio-20"
       },
-      "group-1794671035319": {
-        "id": "group-1794671035319",
+      "group-1796091969358": {
+        "id": "group-1796091969358",
         "name": "Kick Drum Wavefield",
         "sourcePatternId": "bundled-audio-29"
       },
-      "group-1794671035320": {
-        "id": "group-1794671035320",
+      "group-1796091969359": {
+        "id": "group-1796091969359",
         "name": "Sub Bass Scanline",
         "sourcePatternId": "bundled-audio-36"
       }
     },
     "activeGraphId": "root"
-  }
+  },
+  "formatVersion": 1
 }

@@ -159,42 +159,15 @@
         },
         "data": {
           "label": "Five-minute timer",
-          "nodeType": "ClockDisplay",
-          "category": "pattern",
+          "nodeType": "Timer",
+          "category": "signal",
           "properties": {
-            "displayMode": "Timer",
-            "units": "normalized",
-            "x": 0.5,
-            "y": 0.5,
-            "radius": 6,
-            "scaleWithMatrix": true,
+            "mode": "Timer",
             "run": true,
             "reset": false,
-            "durationSec": 300,
-            "r": 255,
-            "g": 220,
-            "b": 90,
-            "hAlign": "center",
-            "vAlign": "middle",
-            "size": 1,
-            "font": "3x5"
+            "durationSec": 300
           },
           "inputs": [
-            {
-              "id": "dateTime",
-              "label": "DateTime",
-              "dataType": "datetime"
-            },
-            {
-              "id": "base",
-              "label": "Base",
-              "dataType": "frame"
-            },
-            {
-              "id": "color",
-              "label": "Color",
-              "dataType": "color"
-            },
             {
               "id": "run",
               "label": "Run",
@@ -209,44 +182,9 @@
               "id": "durationSec",
               "label": "Duration (s)",
               "dataType": "float"
-            },
-            {
-              "id": "x",
-              "label": "X",
-              "dataType": "float"
-            },
-            {
-              "id": "y",
-              "label": "Y",
-              "dataType": "float"
-            },
-            {
-              "id": "radius",
-              "label": "Radius",
-              "dataType": "float"
-            },
-            {
-              "id": "r",
-              "label": "R",
-              "dataType": "float"
-            },
-            {
-              "id": "g",
-              "label": "G",
-              "dataType": "float"
-            },
-            {
-              "id": "b",
-              "label": "B",
-              "dataType": "float"
             }
           ],
           "outputs": [
-            {
-              "id": "frame",
-              "label": "Frame",
-              "dataType": "frame"
-            },
             {
               "id": "seconds",
               "label": "Seconds",
@@ -665,7 +603,7 @@
               "dataType": "float"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -692,8 +630,8 @@
           "category": "composite",
           "properties": {
             "mode": "exact",
-            "rotate": 0,
-            "rotateRate": 0,
+            "rotation": 0,
+            "rotationRate": 0,
             "scale": 1,
             "scaleRate": 0,
             "flipX": false,
@@ -712,12 +650,12 @@
               "dataType": "frame"
             },
             {
-              "id": "rotate",
+              "id": "rotation",
               "label": "Rotate (°)",
               "dataType": "float"
             },
             {
-              "id": "rotateRate",
+              "id": "rotationRate",
               "label": "Rate (°/s)",
               "dataType": "float"
             },
@@ -907,7 +845,7 @@
           "category": "output",
           "properties": {
             "form": "matrix",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 8,
             "height": 16,
             "ledCount": 60,
@@ -919,7 +857,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 5,
             "dataLanes": 1,
@@ -1083,9 +1021,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 7700,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -1258,11 +1198,11 @@
         }
       },
       {
-        "id": "e-upright-turn-result-sel",
+        "id": "e-upright-turn-result-select",
         "source": "upright",
         "sourceHandle": "result",
         "target": "turn",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1282,11 +1222,11 @@
         }
       },
       {
-        "id": "e-turn-rotate-result-rotate",
+        "id": "e-turn-rotate-result-rotation",
         "source": "turn",
         "sourceHandle": "result",
         "target": "rotate",
-        "targetHandle": "rotate",
+        "targetHandle": "rotation",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1354,5 +1294,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

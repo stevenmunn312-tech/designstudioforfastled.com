@@ -236,7 +236,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -278,7 +278,7 @@
               "dataType": "float"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -328,6 +328,43 @@
         }
       },
       {
+        "id": "hueDegrees",
+        "type": "studioNode",
+        "position": {
+          "x": 780,
+          "y": 540
+        },
+        "data": {
+          "label": "0–1 to 0–360°",
+          "nodeType": "Math",
+          "category": "math",
+          "properties": {
+            "mathOp": "multiply",
+            "a": 0,
+            "b": 360
+          },
+          "inputs": [
+            {
+              "id": "a",
+              "label": "A",
+              "dataType": "float"
+            },
+            {
+              "id": "b",
+              "label": "B",
+              "dataType": "float"
+            }
+          ],
+          "outputs": [
+            {
+              "id": "result",
+              "label": "Result",
+              "dataType": "float"
+            }
+          ]
+        }
+      },
+      {
         "id": "shift",
         "type": "studioNode",
         "position": {
@@ -339,7 +376,7 @@
           "nodeType": "HueShift",
           "category": "composite",
           "properties": {
-            "shift": 0
+            "hueShift": 0
           },
           "inputs": [
             {
@@ -348,8 +385,8 @@
               "dataType": "frame"
             },
             {
-              "id": "shift",
-              "label": "Shift",
+              "id": "hueShift",
+              "label": "Hue Shift (°)",
               "dataType": "float"
             }
           ],
@@ -375,7 +412,7 @@
           "category": "output",
           "properties": {
             "form": "matrix",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 16,
             "height": 16,
             "ledCount": 60,
@@ -387,7 +424,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 5,
             "dataLanes": 1,
@@ -520,9 +557,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 15400,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -587,11 +626,11 @@
         }
       },
       {
-        "id": "e-ddp-source-live-sel",
+        "id": "e-ddp-source-live-select",
         "source": "ddp",
         "sourceHandle": "live",
         "target": "source",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -611,11 +650,11 @@
         }
       },
       {
-        "id": "e-dmx-level-live-sel",
+        "id": "e-dmx-level-live-select",
         "source": "dmx",
         "sourceHandle": "live",
         "target": "level",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -659,11 +698,23 @@
         }
       },
       {
-        "id": "e-hue-shift-value-shift",
+        "id": "e-hue-hueDegrees-value-a",
         "source": "hue",
         "sourceHandle": "value",
+        "target": "hueDegrees",
+        "targetHandle": "a",
+        "type": "glowEdge",
+        "reconnectable": "target",
+        "style": {
+          "stroke": "#9aa0a6"
+        }
+      },
+      {
+        "id": "e-hueDegrees-shift-result-hueShift",
+        "source": "hueDegrees",
+        "sourceHandle": "result",
         "target": "shift",
-        "targetHandle": "shift",
+        "targetHandle": "hueShift",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -683,5 +734,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

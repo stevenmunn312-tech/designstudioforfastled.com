@@ -146,7 +146,7 @@
             "saturday": true,
             "sunday": true,
             "requireSync": false,
-            "enable": true
+            "enabled": true
           },
           "inputs": [
             {
@@ -155,8 +155,8 @@
               "dataType": "datetime"
             },
             {
-              "id": "enable",
-              "label": "Enable",
+              "id": "enabled",
+              "label": "Enabled",
               "dataType": "bool"
             }
           ],
@@ -208,7 +208,7 @@
             "saturday": true,
             "sunday": true,
             "requireSync": false,
-            "enable": true
+            "enabled": true
           },
           "inputs": [
             {
@@ -217,8 +217,8 @@
               "dataType": "datetime"
             },
             {
-              "id": "enable",
-              "label": "Enable",
+              "id": "enabled",
+              "label": "Enabled",
               "dataType": "bool"
             }
           ],
@@ -270,7 +270,7 @@
             "saturday": true,
             "sunday": true,
             "requireSync": false,
-            "enable": true
+            "enabled": true
           },
           "inputs": [
             {
@@ -279,8 +279,8 @@
               "dataType": "datetime"
             },
             {
-              "id": "enable",
-              "label": "Enable",
+              "id": "enabled",
+              "label": "Enabled",
               "dataType": "bool"
             }
           ],
@@ -332,7 +332,7 @@
             "saturday": true,
             "sunday": true,
             "requireSync": false,
-            "enable": true
+            "enabled": true
           },
           "inputs": [
             {
@@ -341,8 +341,8 @@
               "dataType": "datetime"
             },
             {
-              "id": "enable",
-              "label": "Enable",
+              "id": "enabled",
+              "label": "Enabled",
               "dataType": "bool"
             }
           ],
@@ -589,7 +589,7 @@
         },
         "data": {
           "label": "Color Temperature",
-          "nodeType": "Temperature",
+          "nodeType": "ColorTemperature",
           "category": "color",
           "properties": {
             "kelvin": 6000
@@ -806,7 +806,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -846,7 +846,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -886,7 +886,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -926,7 +926,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -953,7 +953,7 @@
           "category": "output",
           "properties": {
             "form": "strip",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 16,
             "height": 16,
             "ledCount": 60,
@@ -965,7 +965,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 1,
             "dataLanes": 1,
@@ -1149,7 +1149,10 @@
             "in5Pin": 19,
             "in6Pin": 21,
             "in7Pin": 22,
-            "in8Pin": 23
+            "in8Pin": 23,
+            "mainsVac": "230",
+            "breakerA": 0,
+            "breakerCurve": "Not declared"
           },
           "inputs": [
             {
@@ -1199,9 +1202,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 3600,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -1386,11 +1391,11 @@
         }
       },
       {
-        "id": "e-dawn-atDawn-active-sel",
+        "id": "e-dawn-atDawn-active-select",
         "source": "dawn",
         "sourceHandle": "active",
         "target": "atDawn",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1422,11 +1427,11 @@
         }
       },
       {
-        "id": "e-day-atDay-active-sel",
+        "id": "e-day-atDay-active-select",
         "source": "day",
         "sourceHandle": "active",
         "target": "atDay",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1458,11 +1463,11 @@
         }
       },
       {
-        "id": "e-dusk-atDusk-active-sel",
+        "id": "e-dusk-atDusk-active-select",
         "source": "dusk",
         "sourceHandle": "active",
         "target": "atDusk",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1494,11 +1499,11 @@
         }
       },
       {
-        "id": "e-storm-atStorm-active-sel",
+        "id": "e-storm-atStorm-active-select",
         "source": "storm",
         "sourceHandle": "active",
         "target": "atStorm",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1542,5 +1547,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

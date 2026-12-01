@@ -198,12 +198,12 @@ export const projects: readonly Project[] = [
     title: "Kids' OK-to-wake clock",
     category: "home",
     tagline: "Red means stay in bed, green means it is morning. Plus a two-minute toothbrush timer.",
-    nodes: ["Clock", "Schedule Trigger", "Clock Display", "Gauge"],
+    nodes: ["Clock", "Schedule Trigger", "Timer", "Gauge"],
     result: "A soft night-light ring by a child's bed glows dim red all night and turns green at 7:00, so even a child who cannot read a clock knows whether it is time to get up. At bedtime and in the morning, a press of the button turns it into a two-minute toothbrush timer: a ring of light that runs down as they brush.",
     howItWorks: [
       "A DS3231 clock module keeps the time. One Schedule Trigger marks daytime, 07:00 to 19:00; outside it is stay-in-bed time, shown as red at a quarter brightness so it does not keep anyone awake.",
       "A second Schedule Trigger marks the OK-to-wake window, 07:00 to 08:30, which switches the ring to bright green. After that the light switches itself off for the day.",
-      "The toothbrush button restarts a Clock Display set to a two-minute Timer. Its seconds remaining, divided by 120, drive a ring Gauge that shrinks as the time runs out. A Trigger holds brushing mode on until the timer reports done.",
+      "The toothbrush button restarts a Timer node set to two minutes. Its seconds remaining, divided by 120, drive a ring Gauge that shrinks as the time runs out. A Trigger holds brushing mode on until the timer reports done.",
     ],
     needs: [
       "An ESP32-S3 DevKitC-1 board",
@@ -249,11 +249,11 @@ export const projects: readonly Project[] = [
     title: "Digital hourglass",
     category: "motion",
     tagline: "Flip the frame and LED sand pours to the other end. It is also a kitchen timer.",
-    nodes: ["Accel & Gyro", "Particles", "Clock Display", "Gauge", "Zones"],
+    nodes: ["Accel & Gyro", "Particles", "Timer", "Gauge", "Zones"],
     result: "A tall, narrow LED panel in a frame that behaves like an hourglass. Turn it over and the golden sand sits in the top bulb, a stream of grains falls through the neck, and the bottom pile grows. After five minutes the top is empty and it beeps. Flip it again to start over.",
     howItWorks: [
       "An MPU-6050 motion sensor reads gravity on each axis in g. Whether the Y axis reads up or down says which way up the frame is, and a Trigger set to Changed spots the moment it flips.",
-      "Each flip restarts a Clock Display running a five-minute Timer. The seconds left, divided by 300, set the top bulb's Gauge; one minus that sets the bottom bulb's. Particles in Drops mode make the falling grains, shown only while the timer runs.",
+      "Each flip restarts a five-minute Timer. The seconds left, divided by 300, set the top bulb's Gauge; one minus that sets the bottom bulb's. Particles in Drops mode make the falling grains, shown only while the timer runs.",
       "Zones places the two bulbs and the neck on the panel, and Frame Transform turns the whole picture 180° when the frame is upside down, so the sand always falls towards the floor. When time is up, an Envelope sounds the buzzer for three seconds.",
     ],
     needs: [
@@ -425,10 +425,10 @@ export const projects: readonly Project[] = [
     title: "Breathing coach",
     category: "music",
     tagline: "A light that paces 4-7-8 breathing, warming from daylight to candlelight as the session goes on.",
-    nodes: ["Clock Display", "Math", "Color Temperature", "Breathe"],
+    nodes: ["Timer", "Math", "Color Temperature", "Breathe"],
     result: "A glowing ring on a bedside table. Press the button and it guides four rounds of 4-7-8 breathing: it brightens for four seconds while you breathe in, holds bright for seven, and fades over eight while you breathe out. The light starts cool and warms with every breath, then settles into a slow, gentle Breathe to drift off to.",
     howItWorks: [
-      "The button restarts a Clock Display running as a stopwatch. Math takes the seconds modulo 19 to find where you are in the current breath.",
+      "The button restarts a Timer running as a stopwatch. Math takes the seconds modulo 19 to find where you are in the current breath.",
       "Breathing in is that time divided by 4; breathing out is one minus the time past 11 seconds, divided by 8. The smaller of the two, clamped to 0 to 1, is exactly the 4-7-8 shape: rise, hold, fall.",
       "Map Range turns the session time into a colour temperature, from 6500 K down to a candle-like 2200 K after 76 seconds. When the four breaths are done, a Frame Switch hands over to a Breathe node at six breaths a minute.",
     ],

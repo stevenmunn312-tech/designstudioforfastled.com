@@ -488,7 +488,7 @@
           "category": "output",
           "properties": {
             "form": "matrix",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 16,
             "height": 10,
             "ledCount": 60,
@@ -500,7 +500,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 5,
             "dataLanes": 1,
@@ -633,9 +633,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 9600,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -784,5 +786,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

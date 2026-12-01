@@ -146,7 +146,7 @@
             "saturday": true,
             "sunday": true,
             "requireSync": false,
-            "enable": true
+            "enabled": true
           },
           "inputs": [
             {
@@ -155,8 +155,8 @@
               "dataType": "datetime"
             },
             {
-              "id": "enable",
-              "label": "Enable",
+              "id": "enabled",
+              "label": "Enabled",
               "dataType": "bool"
             }
           ],
@@ -208,7 +208,7 @@
             "saturday": true,
             "sunday": true,
             "requireSync": false,
-            "enable": true
+            "enabled": true
           },
           "inputs": [
             {
@@ -217,8 +217,8 @@
               "dataType": "datetime"
             },
             {
-              "id": "enable",
-              "label": "Enable",
+              "id": "enabled",
+              "label": "Enabled",
               "dataType": "bool"
             }
           ],
@@ -429,7 +429,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -490,42 +490,15 @@
         },
         "data": {
           "label": "Two-minute timer",
-          "nodeType": "ClockDisplay",
-          "category": "pattern",
+          "nodeType": "Timer",
+          "category": "signal",
           "properties": {
-            "displayMode": "Timer",
-            "units": "normalized",
-            "x": 0.5,
-            "y": 0.5,
-            "radius": 6,
-            "scaleWithMatrix": true,
+            "mode": "Timer",
             "run": true,
             "reset": false,
-            "durationSec": 120,
-            "r": 255,
-            "g": 220,
-            "b": 90,
-            "hAlign": "center",
-            "vAlign": "middle",
-            "size": 1,
-            "font": "3x5"
+            "durationSec": 120
           },
           "inputs": [
-            {
-              "id": "dateTime",
-              "label": "DateTime",
-              "dataType": "datetime"
-            },
-            {
-              "id": "base",
-              "label": "Base",
-              "dataType": "frame"
-            },
-            {
-              "id": "color",
-              "label": "Color",
-              "dataType": "color"
-            },
             {
               "id": "run",
               "label": "Run",
@@ -540,44 +513,9 @@
               "id": "durationSec",
               "label": "Duration (s)",
               "dataType": "float"
-            },
-            {
-              "id": "x",
-              "label": "X",
-              "dataType": "float"
-            },
-            {
-              "id": "y",
-              "label": "Y",
-              "dataType": "float"
-            },
-            {
-              "id": "radius",
-              "label": "Radius",
-              "dataType": "float"
-            },
-            {
-              "id": "r",
-              "label": "R",
-              "dataType": "float"
-            },
-            {
-              "id": "g",
-              "label": "G",
-              "dataType": "float"
-            },
-            {
-              "id": "b",
-              "label": "B",
-              "dataType": "float"
             }
           ],
           "outputs": [
-            {
-              "id": "frame",
-              "label": "Frame",
-              "dataType": "frame"
-            },
             {
               "id": "seconds",
               "label": "Seconds",
@@ -748,7 +686,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -845,7 +783,7 @@
           "category": "output",
           "properties": {
             "form": "ring",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 16,
             "height": 16,
             "ledCount": 24,
@@ -857,7 +795,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 5,
             "dataLanes": 1,
@@ -990,9 +928,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 1500,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -1081,11 +1021,11 @@
         }
       },
       {
-        "id": "e-wakeWindow-face-active-sel",
+        "id": "e-wakeWindow-face-active-select",
         "source": "wakeWindow",
         "sourceHandle": "active",
         "target": "face",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1177,11 +1117,11 @@
         }
       },
       {
-        "id": "e-brushing-show-out-sel",
+        "id": "e-brushing-show-out-select",
         "source": "brushing",
         "sourceHandle": "out",
         "target": "show",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1261,5 +1201,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

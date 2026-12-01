@@ -654,7 +654,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -694,7 +694,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -1079,7 +1079,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -1119,7 +1119,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -1159,7 +1159,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -1199,7 +1199,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -1299,7 +1299,7 @@
           "category": "output",
           "properties": {
             "form": "strip",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 16,
             "height": 16,
             "ledCount": 120,
@@ -1311,7 +1311,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 5,
             "dataLanes": 1,
@@ -1444,9 +1444,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 7200,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -1631,11 +1633,11 @@
         }
       },
       {
-        "id": "e-storm-ifStorm-out-sel",
+        "id": "e-storm-ifStorm-out-select",
         "source": "storm",
         "sourceHandle": "out",
         "target": "ifStorm",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1667,11 +1669,11 @@
         }
       },
       {
-        "id": "e-tavern-scene-out-sel",
+        "id": "e-tavern-scene-out-select",
         "source": "tavern",
         "sourceHandle": "out",
         "target": "scene",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1907,11 +1909,11 @@
         }
       },
       {
-        "id": "e-seat1-seatShow1-result-sel",
+        "id": "e-seat1-seatShow1-result-select",
         "source": "seat1",
         "sourceHandle": "result",
         "target": "seatShow1",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1919,11 +1921,11 @@
         }
       },
       {
-        "id": "e-seat2-seatShow2-result-sel",
+        "id": "e-seat2-seatShow2-result-select",
         "source": "seat2",
         "sourceHandle": "result",
         "target": "seatShow2",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1931,11 +1933,11 @@
         }
       },
       {
-        "id": "e-seat3-seatShow3-result-sel",
+        "id": "e-seat3-seatShow3-result-select",
         "source": "seat3",
         "sourceHandle": "result",
         "target": "seatShow3",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1943,11 +1945,11 @@
         }
       },
       {
-        "id": "e-past3-seatShow4-result-sel",
+        "id": "e-past3-seatShow4-result-select",
         "source": "past3",
         "sourceHandle": "result",
         "target": "seatShow4",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -2027,5 +2029,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

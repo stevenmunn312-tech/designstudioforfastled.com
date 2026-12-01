@@ -537,7 +537,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -564,7 +564,7 @@
           "category": "output",
           "properties": {
             "form": "strip",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 16,
             "height": 16,
             "ledCount": 30,
@@ -576,7 +576,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 5,
             "dataLanes": 1,
@@ -740,9 +740,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 1800,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -915,11 +917,11 @@
         }
       },
       {
-        "id": "e-alarm-show-result-sel",
+        "id": "e-alarm-show-result-select",
         "source": "alarm",
         "sourceHandle": "result",
         "target": "show",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -951,5 +953,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

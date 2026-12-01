@@ -52,7 +52,13 @@
           "properties": {
             "sourceId": "mic"
           },
-          "inputs": [],
+          "inputs": [
+            {
+              "id": "select",
+              "label": "Source",
+              "dataType": "float"
+            }
+          ],
           "outputs": [
             {
               "id": "audio",
@@ -430,7 +436,7 @@
               "dataType": "float"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -472,7 +478,7 @@
               "dataType": "float"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -514,7 +520,7 @@
               "dataType": "float"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -556,7 +562,7 @@
               "dataType": "float"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -598,7 +604,7 @@
               "dataType": "float"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -1191,7 +1197,7 @@
           "category": "output",
           "properties": {
             "form": "strip",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 16,
             "height": 16,
             "ledCount": 37,
@@ -1203,7 +1209,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 5,
             "dataLanes": 1,
@@ -1336,9 +1342,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 2300,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -1439,11 +1447,11 @@
         }
       },
       {
-        "id": "e-atLeast1-target1-result-sel",
+        "id": "e-atLeast1-target1-result-select",
         "source": "atLeast1",
         "sourceHandle": "result",
         "target": "target1",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1463,11 +1471,11 @@
         }
       },
       {
-        "id": "e-atLeast2-target2-result-sel",
+        "id": "e-atLeast2-target2-result-select",
         "source": "atLeast2",
         "sourceHandle": "result",
         "target": "target2",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1487,11 +1495,11 @@
         }
       },
       {
-        "id": "e-atLeast3-target3-result-sel",
+        "id": "e-atLeast3-target3-result-select",
         "source": "atLeast3",
         "sourceHandle": "result",
         "target": "target3",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1511,11 +1519,11 @@
         }
       },
       {
-        "id": "e-atLeast4-target4-result-sel",
+        "id": "e-atLeast4-target4-result-select",
         "source": "atLeast4",
         "sourceHandle": "result",
         "target": "target4",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1535,11 +1543,11 @@
         }
       },
       {
-        "id": "e-atLeast5-target5-result-sel",
+        "id": "e-atLeast5-target5-result-select",
         "source": "atLeast5",
         "sourceHandle": "result",
         "target": "target5",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1763,5 +1771,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

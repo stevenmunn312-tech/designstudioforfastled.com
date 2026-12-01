@@ -251,7 +251,7 @@
               "dataType": "float"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -688,7 +688,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -728,7 +728,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -828,7 +828,7 @@
           "category": "output",
           "properties": {
             "form": "strip",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 16,
             "height": 16,
             "ledCount": 12,
@@ -840,7 +840,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 1,
             "dataLanes": 1,
@@ -1035,9 +1035,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 500,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -1114,11 +1116,11 @@
         }
       },
       {
-        "id": "e-brake-level-result-sel",
+        "id": "e-brake-level-result-select",
         "source": "brake",
         "sourceHandle": "result",
         "target": "level",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1246,11 +1248,11 @@
         }
       },
       {
-        "id": "e-leftFlash-leftSide-result-sel",
+        "id": "e-leftFlash-leftSide-result-select",
         "source": "leftFlash",
         "sourceHandle": "result",
         "target": "leftSide",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1282,11 +1284,11 @@
         }
       },
       {
-        "id": "e-rightFlash-rightSide-result-sel",
+        "id": "e-rightFlash-rightSide-result-select",
         "source": "rightFlash",
         "sourceHandle": "result",
         "target": "rightSide",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1342,5 +1344,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

@@ -177,14 +177,17 @@ function buildProject(slug: string, name: string, graph: ProjectGraph) {
   return { text, warnings, supply }
 }
 
-mkdirSync(outDir, { recursive: true })
-for (const file of readdirSync(outDir)) rmSync(join(outDir, file))
-for (const project of projects) {
-  const graph = PROJECT_GRAPHS[project.slug] ?? fail(project.slug, 'no graph in scripts/project-files/graphs.ts')
-  const { text, warnings, supply } = buildProject(project.slug, project.title, graph)
-  writeFileSync(join(outDir, `${project.slug}.fastled-project.json`), `${text}\n`)
-  console.log(`${project.slug} (${supply})${warnings.length ? `\n  warn: ${warnings.join('\n  warn: ')}` : ''}`)
-}
 const extra = Object.keys(PROJECT_GRAPHS).filter((slug) => !projects.some((project) => project.slug === slug))
 if (extra.length) throw new Error(`Graphs with no project page: ${extra.join(', ')}`)
+// Build every project before touching the folder, so one failing graph leaves
+// the shipped files as they were.
+const built = projects.map((project) => {
+  const graph = PROJECT_GRAPHS[project.slug] ?? fail(project.slug, 'no graph in scripts/project-files/graphs.ts')
+  const { text, warnings, supply } = buildProject(project.slug, project.title, graph)
+  console.log(`${project.slug} (${supply})${warnings.length ? `\n  warn: ${warnings.join('\n  warn: ')}` : ''}`)
+  return { slug: project.slug, text }
+})
+mkdirSync(outDir, { recursive: true })
+for (const file of readdirSync(outDir)) rmSync(join(outDir, file))
+for (const { slug, text } of built) writeFileSync(join(outDir, `${slug}.fastled-project.json`), `${text}\n`)
 console.log(`${projects.length} project files → ${outDir}`)

@@ -652,7 +652,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -692,7 +692,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -732,7 +732,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -772,7 +772,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -812,7 +812,7 @@
               "dataType": "frame"
             },
             {
-              "id": "sel",
+              "id": "select",
               "label": "Select",
               "dataType": "bool"
             }
@@ -839,7 +839,7 @@
           "category": "output",
           "properties": {
             "form": "matrix",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 8,
             "height": 8,
             "ledCount": 60,
@@ -851,7 +851,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 5,
             "dataLanes": 1,
@@ -984,9 +984,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 3900,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -1183,11 +1185,11 @@
         }
       },
       {
-        "id": "e-xUp-pick1-result-sel",
+        "id": "e-xUp-pick1-result-select",
         "source": "xUp",
         "sourceHandle": "result",
         "target": "pick1",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1219,11 +1221,11 @@
         }
       },
       {
-        "id": "e-xDown-pick2-result-sel",
+        "id": "e-xDown-pick2-result-select",
         "source": "xDown",
         "sourceHandle": "result",
         "target": "pick2",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1255,11 +1257,11 @@
         }
       },
       {
-        "id": "e-yUp-pick3-result-sel",
+        "id": "e-yUp-pick3-result-select",
         "source": "yUp",
         "sourceHandle": "result",
         "target": "pick3",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1291,11 +1293,11 @@
         }
       },
       {
-        "id": "e-yDown-pick4-result-sel",
+        "id": "e-yDown-pick4-result-select",
         "source": "yDown",
         "sourceHandle": "result",
         "target": "pick4",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1327,11 +1329,11 @@
         }
       },
       {
-        "id": "e-zDown-pick5-result-sel",
+        "id": "e-zDown-pick5-result-select",
         "source": "zDown",
         "sourceHandle": "result",
         "target": "pick5",
-        "targetHandle": "sel",
+        "targetHandle": "select",
         "type": "glowEdge",
         "reconnectable": "target",
         "style": {
@@ -1351,5 +1353,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }

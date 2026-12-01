@@ -146,7 +146,7 @@
             "saturday": true,
             "sunday": true,
             "requireSync": false,
-            "enable": true
+            "enabled": true
           },
           "inputs": [
             {
@@ -155,8 +155,8 @@
               "dataType": "datetime"
             },
             {
-              "id": "enable",
-              "label": "Enable",
+              "id": "enabled",
+              "label": "Enabled",
               "dataType": "bool"
             }
           ],
@@ -460,7 +460,7 @@
           "category": "output",
           "properties": {
             "form": "matrix",
-            "outputGamma": 1,
+            "outputGamma": 2.2,
             "width": 8,
             "height": 8,
             "ledCount": 60,
@@ -472,7 +472,7 @@
             "corkscrewDiameterMm": 100,
             "corkscrewHeightMm": 300,
             "chipset": "WS2812B",
-            "dataLink": "Direct",
+            "dataLinkPartId": "",
             "colorOrder": "GRB",
             "dataPin": 5,
             "dataLanes": 1,
@@ -605,9 +605,11 @@
             "ledDriver": "auto",
             "powerLimit": true,
             "milliamps": 3900,
+            "levelShifterPartId": "sn74ahct125n-dip14",
             "psramPolicy": "auto",
             "psramMode": "opi",
             "serialRoute": "auto",
+            "i2cSpeed": "400k",
             "reportTelemetry": false,
             "clockSync": "off",
             "wifiHostname": "",
@@ -756,5 +758,6 @@
         }
       }
     ]
-  }
+  },
+  "formatVersion": 1
 }
