@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { patternNeedsTrust } from "@/lib/evaluator/evaluateSharedPattern";
+import { patternNeedsTrust } from "@/lib/pattern-trust";
 import type { StudioNode, StudioEdge } from "@/lib/evaluator/state/graphStore";
 import type { GroupRegistry } from "@/lib/evaluator/state/graphEvaluator";
 import type { AudioSignal } from "@/lib/app-engine/engine";

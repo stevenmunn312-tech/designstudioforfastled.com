@@ -4,6 +4,7 @@ import { useActionState, useMemo, useState } from "react";
 import { Archive, ArchiveRestore, Pencil, Search, Trash2, X } from "lucide-react";
 import { purgePattern, setPatternArchived, type ReviewState } from "./actions";
 import { PatternEditForm } from "@/components/pattern-edit-form";
+import { ComputeStudioScoreButton } from "./compute-studio-score-button";
 
 export type ManagedPattern = {
   id: string;
@@ -19,6 +20,9 @@ export type ManagedPattern = {
   downloads: number;
   created_at: string;
   author: string;
+  /** Signed source file URL, present only for a pattern that has a Studio
+   *  Score, so it can be rescored. */
+  previewUrl?: string;
 };
 
 const idle: ReviewState = { message: "", tone: "idle" };
@@ -98,6 +102,11 @@ function ManageRow({ pattern }: { pattern: ManagedPattern }) {
             {panel === "edit" ? "Close" : "Edit"}
           </button>
           <ArchiveButton pattern={pattern} />
+          {/* Scores from before the site used the app's own judgement rendered
+              v1 patterns blank, so any saved score can be run again. */}
+          {pattern.studio_score != null && pattern.previewUrl && (
+            <ComputeStudioScoreButton patternId={pattern.id} title={pattern.title} previewUrl={pattern.previewUrl} label="Rescore" />
+          )}
           {/* Purge is only reachable once archived — the RPC enforces the same
               rule, so this is a signpost rather than the actual guard. */}
           {pattern.archived && panel !== "purge" && (

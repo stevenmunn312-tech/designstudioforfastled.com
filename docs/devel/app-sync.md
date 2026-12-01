@@ -68,14 +68,16 @@ read the root graph, which a shared pattern does not have.
 - The clip backfill (`generate-preview-clip.ts`) captures through a pattern
   runner and the engine's renderers.
 
-## Not yet on the app engine
+- The dev-only hero-loop renderer (`src/lib/hero-loop/`) draws through the
+  engine too; see [hero-loop-render.md](hero-loop-render.md).
 
-`src/lib/evaluator/` is the older hand-vendored copy. Two things still use it:
+## The older copy
 
-- the dev-only hero-loop renderer (`src/lib/hero-loop/`), tuned for the
-  committed hero video, so moving it means re-tuning and re-rendering that;
-- `evaluateSharedPattern.ts`'s `patternNeedsTrust`, which the gallery needs
-  before the engine has loaded. Keep its list in step with the app's.
+`src/lib/evaluator/` is the older hand-vendored copy. Nothing renders with it
+any more: at runtime the site uses only its audio capture
+(`audio/audioEngine.ts`, which runs the app's analysis from `audio.js`) and
+spectrum modes. The rest is reached only for the shared node, edge and audio
+types, and could go once those move beside `engine.d.ts`.
 
-The site's audio engine and spectrum modes, and the shared node and graph
-types, also live there.
+The gallery's trust check is `src/lib/pattern-trust.ts`, synchronous so it
+can ask before the engine has loaded. Keep its list in step with the app's.

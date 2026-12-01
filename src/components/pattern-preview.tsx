@@ -3,7 +3,7 @@
 import { Lock, Pause, Play, Radio } from "lucide-react";
 import { useState } from "react";
 import type { Pattern } from "@/lib/patterns";
-import { patternNeedsTrust } from "@/lib/evaluator/evaluateSharedPattern";
+import { patternNeedsTrust } from "@/lib/pattern-trust";
 import { usePatternGraph } from "@/lib/use-pattern-graph";
 import { LivePatternCanvas } from "./live-pattern-canvas";
 

@@ -7,7 +7,17 @@ import { sharedPatternGraph } from "@/lib/shared-pattern";
 import { computeStudioScore } from "@/lib/app-engine/studio-score";
 import { createClient } from "@/lib/supabase/client";
 
-export function ComputeStudioScoreButton({ patternId, title, previewUrl }: { patternId: string; title: string; previewUrl?: string }) {
+export function ComputeStudioScoreButton({
+  patternId,
+  title,
+  previewUrl,
+  label = "Compute Studio Score",
+}: {
+  patternId: string;
+  title: string;
+  previewUrl?: string;
+  label?: string;
+}) {
   const router = useRouter();
   const [status, setStatus] = useState<{ tone: "idle" | "busy" | "error" | "success"; message: string }>({
     tone: "idle",
@@ -49,7 +59,7 @@ export function ComputeStudioScoreButton({ patternId, title, previewUrl }: { pat
   return (
     <div className="backfill-row-action">
       <button type="button" className="button button-outline" onClick={() => void run()} disabled={status.tone === "busy"}>
-        <Gauge size={14} aria-hidden="true" /> {status.tone === "busy" ? "Working…" : "Compute Studio Score"}
+        <Gauge size={14} aria-hidden="true" /> {status.tone === "busy" ? "Working…" : label}
       </button>
       {status.message && <span className={`backfill-status ${status.tone}`}>{status.message}</span>}
     </div>

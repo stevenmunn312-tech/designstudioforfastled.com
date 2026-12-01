@@ -13,6 +13,8 @@ import {
   OUTPUT_FPS,
   TRAVEL_PERIOD,
 } from "@/lib/hero-loop/juggle-loop";
+import { loadEngine } from "@/lib/app-engine/pattern-runner";
+import type * as Engine from "@/lib/app-engine/engine";
 
 const FRAME_SINK = "/api/dev/hero-loop-frame";
 
@@ -31,13 +33,15 @@ export function HeroLoopStudio() {
 
   // Live preview. Advances one frame index per output frame, so what plays
   // here is exactly the frame sequence the capture pass will write — same
-  // schedule, same sampling, same trail decay per step.
+  // schedule, same sampling, same evaluator state per step.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || rendering || !playing) return;
 
+    let engine: typeof Engine | null = null;
     let compositor: JuggleLoopCompositor | null = null;
     let raf = 0;
+    let live = true;
     let index = 0;
     let last = 0;
     let accumulator = 0;
@@ -47,9 +51,10 @@ export function HeroLoopStudio() {
       // Constructed on the first tick rather than in the effect body: it can
       // throw (no WebGL, or the page is over its context budget) and reporting
       // that synchronously from an effect is a cascading render.
+      if (!engine) return;
       if (!compositor) {
         try {
-          compositor = new JuggleLoopCompositor("hero-loop-preview", canvas);
+          compositor = new JuggleLoopCompositor(engine, "hero-loop-preview", canvas);
         } catch (error) {
           setStatus({ kind: "error", message: (error as Error).message });
           return;
@@ -68,9 +73,14 @@ export function HeroLoopStudio() {
       }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+    void loadEngine().then((loaded) => {
+      if (!live) return;
+      engine = loaded;
+      raf = requestAnimationFrame(tick);
+    });
 
     return () => {
+      live = false;
       cancelAnimationFrame(raf);
       compositor?.destroy();
     };
@@ -164,15 +174,15 @@ export function HeroLoopStudio() {
           </strong>
           <p style={{ margin: "8px 0 0" }}>
             {status.seam.differingLeds} LED(s) differ, max channel delta{" "}
-            {status.seam.maxChannelDelta}. Trail settled after {status.seam.warmupLaps}{" "}
+            {status.seam.maxChannelDelta}. State settled after {status.seam.warmupLaps}{" "}
             warm-up lap(s).
             {status.dir ? ` Wrote ${FRAME_COUNT} PNGs to “${status.dir}”.` : " No files written."}
           </p>
           {!status.seam.seamless && (
             <p style={{ margin: "8px 0 0" }}>
               {status.seam.warmupExhausted
-                ? "The trail buffer never reached a fixed point — it hit MAX_WARMUP_LAPS still changing between laps. Check that FADE is high enough for the other dots' trails to clear during the hold at COUNT_MIN."
-                : "Widen the trailing hold at COUNT_MIN in SLIDER_PATH, or raise FADE so the other dots' trails reach black before the cut."}
+                ? "The evaluator never reached a fixed point — it hit MAX_WARMUP_LAPS still changing between laps. A stateful node in juggleGraph (such as Trails) cannot loop seamlessly."
+                : "A dot lands on a rounding edge at the wrap. Check the half-frame offset in tickForFrame."}
             </p>
           )}
         </div>

@@ -137,15 +137,19 @@ export default async function ReviewPage() {
   }));
 
   // Every pattern in any state, archived included — the moderator select policy
-  // returns all rows, unlike the public one. No signed URLs here: the manager
-  // edits metadata and never needs the file itself.
+  // returns all rows, unlike the public one. Only a scored pattern gets a
+  // signed file URL, for its Rescore button; the rest of the manager edits
+  // metadata and never needs the file itself.
   const { data: managedData } = await supabase
     .from("patterns")
-    .select("id,title,description,tags,preview_colors,status,published,archived,studio_score,likes,downloads,created_at,profiles(display_name)")
+    .select("id,title,description,tags,preview_colors,status,published,archived,studio_score,likes,downloads,created_at,storage_path,profiles(display_name)")
     .order("created_at", { ascending: false });
 
-  const managedPatterns: ManagedPattern[] = (managedData ?? []).map((row) => {
+  const managedPatterns: ManagedPattern[] = await Promise.all((managedData ?? []).map(async (row) => {
     const profile = Array.isArray(row.profiles) ? row.profiles[0] : row.profiles;
+    const { data: scoreFile } = row.studio_score == null
+      ? { data: null }
+      : await supabase.storage.from("pattern-files").createSignedUrl(row.storage_path, 600);
     return {
       id: row.id,
       title: row.title,
@@ -160,8 +164,9 @@ export default async function ReviewPage() {
       downloads: row.downloads ?? 0,
       created_at: row.created_at,
       author: profile?.display_name ?? "Community maker",
+      previewUrl: scoreFile?.signedUrl,
     };
-  });
+  }));
 
   return (
     <>

@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
     "src/lib/app-engine/engine.js",
     "src/lib/app-engine/codeSandbox.worker.js",
     "src/lib/app-engine/audio.js",
+    "src/lib/app-engine/rating.js",
   ]),
 ]);
 

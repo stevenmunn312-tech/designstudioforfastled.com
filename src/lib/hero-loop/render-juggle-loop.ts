@@ -1,9 +1,8 @@
 "use client";
 
-import { evaluateSharedPattern } from "@/lib/evaluator/evaluateSharedPattern";
-import { renderPreviewFrame } from "@/lib/evaluator/preview/frameCanvas";
-import { WebGLLEDRenderer } from "@/lib/evaluator/preview/webglRenderer";
-import type { Frame } from "@/lib/evaluator/state/ledColor";
+import { loadEngine } from "@/lib/app-engine/pattern-runner";
+import type * as Engine from "@/lib/app-engine/engine";
+import type { Frame } from "@/lib/app-engine/engine";
 import {
   CANVAS_H,
   CANVAS_W,
@@ -39,7 +38,7 @@ export interface SeamReport {
   differingLeds: number;
   /** Largest per-channel difference, 0–255. */
   maxChannelDelta: number;
-  /** Discarded laps it took the trail buffer to settle. */
+  /** Discarded laps it took the evaluator state to settle. */
   warmupLaps: number;
   /** True when the warm-up gave up at MAX_WARMUP_LAPS without settling. */
   warmupExhausted: boolean;
@@ -78,23 +77,26 @@ function compareFrames(a: Frame, b: Frame): { differingLeds: number; maxChannelD
 }
 
 /**
- * Owns the two canvases and the evaluator state for one run of the loop.
+ * Owns the two canvases and the evaluator state for one run of the loop,
+ * rendered by the app's engine (load it with `loadEngine()` first).
  *
- * `stateId` namespaces evalJuggle's persistent trail buffer. Two compositors
- * alive at once (the dev page's live preview and a capture pass) MUST use
- * different ids or they will overwrite each other's trails.
+ * `stateId` names the run's evaluator namespace. Two compositors alive at once
+ * (the dev page's live preview and a capture pass) MUST use different ids or
+ * they will overwrite each other's Trails buffer and Juggle phase.
  */
 export class JuggleLoopCompositor {
   readonly canvas: HTMLCanvasElement;
   private readonly ctx: CanvasRenderingContext2D;
   private readonly ledCanvas: HTMLCanvasElement;
-  private renderer: WebGLLEDRenderer | null = null;
+  private readonly engine: typeof Engine;
+  private renderer: Engine.WebGLLEDRenderer | null = null;
   private ledCtx: CanvasRenderingContext2D | null = null;
   private readonly stateId: string;
   private lastFrame: Frame | null = null;
   private destroyed = false;
 
-  constructor(stateId: string, target?: HTMLCanvasElement) {
+  constructor(engine: typeof Engine, stateId: string, target?: HTMLCanvasElement) {
+    this.engine = engine;
     this.stateId = stateId;
 
     this.canvas = target ?? document.createElement("canvas");
@@ -112,7 +114,7 @@ export class JuggleLoopCompositor {
     // back with drawImage() after each draw, and an unpreserved buffer may
     // already have been discarded by then.
     try {
-      this.renderer = new WebGLLEDRenderer(this.ledCanvas, { preserveDrawingBuffer: true });
+      this.renderer = new engine.WebGLLEDRenderer(this.ledCanvas, { preserveDrawingBuffer: true });
     } catch {
       this.renderer = null;
       this.ledCtx = this.ledCanvas.getContext("2d");
@@ -126,7 +128,7 @@ export class JuggleLoopCompositor {
    * pooled and gets handed back out two generations later.
    *
    * `evaluateOnly` advances the evaluator without touching either canvas. The
-   * warm-up needs the trail buffer's side effects and nothing else, and it can
+   * warm-up needs the evaluator's side effects and nothing else, and it can
    * run thousands of frames; painting 1440x900 of chrome for each one is most
    * of the cost of a render and none of the value.
    */
@@ -134,7 +136,10 @@ export class JuggleLoopCompositor {
     if (this.destroyed) return null;
     const phase = phaseForFrame(index);
     const { nodes, edges } = juggleGraph(countAt(phase), this.stateId);
-    const frame = evaluateSharedPattern(nodes, edges, tickForFrame(index), GRID, GRID);
+    const tick = tickForFrame(index);
+    const frame = this.engine.evaluateGraphFull(
+      nodes, edges, tick, GRID, GRID, {}, false, true, `${this.stateId}/`, null, tick,
+    ).frame;
     this.lastFrame = frame;
     if (!frame || evaluateOnly) return frame;
     this.paint(frame, phase);
@@ -153,7 +158,7 @@ export class JuggleLoopCompositor {
 
   private paint(frame: Frame, phase: number): void {
     if (this.renderer) this.renderer.render(frame, GRID, GRID, LED_SCALE, "standard");
-    else if (this.ledCtx) renderPreviewFrame(this.ledCtx, frame, LED_SCALE, "standard");
+    else if (this.ledCtx) this.engine.renderPreviewFrame(this.ledCtx, frame, LED_SCALE, "standard");
 
     drawChromeUnder(this.ctx, phase);
     this.ctx.drawImage(this.ledCanvas, LED_RECT.x, LED_RECT.y);
@@ -172,16 +177,20 @@ export class JuggleLoopCompositor {
     this.destroyed = true;
     // WebGL contexts are a capped per-page resource; a capture pass that kept
     // its context would push a live preview's into the force-lost set.
-    this.renderer?.destroy({ releaseContext: true });
-    this.renderer = null;
+    if (this.renderer) {
+      this.renderer.destroy();
+      this.renderer = null;
+      this.ledCanvas.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+    this.engine.clearInstanceStateByPrefix(`${this.stateId}/`);
   }
 }
 
 /**
  * Render one seamless lap as FRAME_COUNT PNGs.
  *
- * Discards whole laps until the trail buffer — the only state evalJuggle
- * carries between frames — reaches a fixed point and so becomes a pure
+ * Discards whole laps until the evaluator state — the Trails buffer and
+ * Juggle's phase — reaches a fixed point and so becomes a pure
  * function of loop phase. That is what makes frame 0 and the frame the video
  * wraps to identical rather than merely similar.
  *
@@ -193,7 +202,7 @@ export class JuggleLoopCompositor {
  */
 export async function renderJuggleLoop(callbacks: RenderCallbacks): Promise<SeamReport> {
   const { onFrame, onProgress, signal } = callbacks;
-  const compositor = new JuggleLoopCompositor(`hero-loop-capture-${Date.now()}`);
+  const compositor = new JuggleLoopCompositor(await loadEngine(), `hero-loop-capture-${Date.now()}`);
 
   try {
     // Canvas text falls back to a system face until the page's webfonts are
@@ -201,11 +210,11 @@ export async function renderJuggleLoop(callbacks: RenderCallbacks): Promise<Seam
     if (typeof document !== "undefined" && document.fonts) await document.fonts.ready;
 
     // Warm-up. Run whole laps, discarded, until STABLE_LAPS_REQUIRED of them
-    // in a row begin from an identical buffer — at that point the trail is a
+    // in a row begin from an identical frame — at that point the state is a
     // fixed point of the schedule and every later lap is byte-for-byte the
     // same, which is the property the seam depends on. Converging on the
-    // observed state rather than a hardcoded lap count means SLIDER_PATH and
-    // FADE stay tunable without anyone re-deriving how long settling takes.
+    // observed state rather than a hardcoded lap count means SLIDER_PATH
+    // stays tunable without anyone re-deriving how long settling takes.
     let cursor = 0;
     let warmupLaps = 0;
     let settled = false;
@@ -217,10 +226,8 @@ export async function renderJuggleLoop(callbacks: RenderCallbacks): Promise<Seam
       const drawn = compositor.drawFrame(cursor, { evaluateOnly: true });
       const snapshot = drawn ? copyFrame(drawn) : null;
 
-      // One matching pair is not convergence. The stuck-at-1 ghost set grows
-      // a few LEDs at a time, and consecutive laps land on identical frame 0s
-      // well before it saturates — the run that trusted a single match
-      // reported "settled after 7 laps" and still wrapped 2 LEDs out.
+      // One matching pair is not convergence: consecutive laps can land on
+      // identical frame 0s while the buffer is still settling.
       if (lapStart && snapshot && compareFrames(lapStart, snapshot).differingLeds === 0) {
         stableLaps += 1;
       } else {
@@ -245,7 +252,7 @@ export async function renderJuggleLoop(callbacks: RenderCallbacks): Promise<Seam
     }
 
     // Capture lap. The warm-up evaluated frame 0 at `cursor` but skipped its
-    // drawing, so paint it now — re-evaluating instead would advance the trail
+    // drawing, so paint it now — re-evaluating instead would advance the state
     // by a frame and desynchronise every later index from its phase.
     compositor.paintLast(phaseForFrame(cursor));
     if (onFrame) await onFrame(0, await compositor.toPng());

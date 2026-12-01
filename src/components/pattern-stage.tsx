@@ -4,7 +4,7 @@ import { Lock, Pause, Play } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Pattern } from "@/lib/patterns";
 import { tagKeys } from "@/lib/pattern-tags";
-import { patternNeedsTrust } from "@/lib/evaluator/evaluateSharedPattern";
+import { patternNeedsTrust } from "@/lib/pattern-trust";
 import { loadEngine } from "@/lib/app-engine/pattern-runner";
 import { useAudioDock } from "@/lib/audio-dock";
 import { usePatternGraph, type LoadedGraph } from "@/lib/use-pattern-graph";

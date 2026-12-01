@@ -1,4 +1,3 @@
-import { SPEED_MAX } from "@/lib/evaluator/state/speedRange";
 import type { StudioEdge, StudioNode } from "@/lib/evaluator/state/graphStore";
 
 // Schedule and period arithmetic for the "Live authoring" hero loop: a Juggle
@@ -21,15 +20,12 @@ export const GRID = 32;
  */
 export const SPEED_SLIDER = 1;
 
-/**
- * Trail length. evalJuggle applies `retention = 1 - fade` once per *evaluated*
- * frame, not per second of animation. The app evaluates at 60fps; this render
- * samples LOOP_SECONDS with FRAME_COUNT frames (~23/sec), so left at the node
- * default of 0.22 the trails would come out roughly 2.6x longer than the app
- * actually draws them. This is the value that matches the app's look at this
- * sampling rate — re-tune it if FRAME_COUNT or LOOP_SECONDS changes.
- */
-export const FADE = 0.45;
+// Since v1, Juggle draws its dots fresh each pass and tails come from a Trails
+// node after it. The loop is bare Juggle, as the node card in the overlay
+// shows: a Trails node cannot loop seamlessly here. Its fade is spent on a
+// clock of whole 60ths of a second, carrying the unspent part over, and a lap
+// is 628.3 60ths, so that carry never repeats from lap to lap and the seam
+// check never passes.
 
 export const PALETTE = "rainbow";
 
@@ -44,8 +40,13 @@ export const SEED = 0;
 export const COUNT_MIN = 1;
 export const COUNT_MAX = 8;
 
+/** Juggle's rate at Speed 1: the app's SPEED_MAX.Juggle
+ *  (src/nodes/shared/speedRange.ts). The loop period below is derived from it,
+ *  so check it when the app retunes Juggle. */
+const JUGGLE_SPEED_MAX = 1.2;
+
 /** The 0–1 slider position maps onto this internal rate. */
-const INTERNAL_SPEED = SPEED_SLIDER * SPEED_MAX.Juggle;
+const INTERNAL_SPEED = SPEED_SLIDER * JUGGLE_SPEED_MAX;
 
 // evalJuggle drives dot i with two independent sinusoids:
 //
@@ -86,26 +87,18 @@ export const OUTPUT_FPS = 60;
 export const CLIP_SECONDS = FRAME_COUNT / OUTPUT_FPS;
 
 /**
- * Ceiling on discarded warm-up laps. renderJuggleLoop stops as soon as two
- * consecutive laps start from an identical buffer, so this is a bail-out, not
- * a target — hitting it means the trail never reached a fixed point and the
- * clip should not be shipped.
- *
- * The warm-up needs to converge at all because evalJuggle's trail does not
- * decay to black. It fades with `scaleRgb(px, retention)`, and scaleRgb
- * rounds: `Math.round(1 * 0.55) === 1`. Any channel that reaches 1 is stuck
- * there permanently, so every LED a dot has ever touched keeps a 1/255 ghost.
- * The ghosts are invisible alone, but they are an additive floor under the
- * next lap's dots, so the buffer takes several laps to settle — one warm-up
- * lap leaves a real (if low-amplitude) seam.
+ * Ceiling on discarded warm-up laps. renderJuggleLoop stops as soon as
+ * consecutive laps start from an identical frame, so this is a bail-out, not
+ * a target — hitting it means the evaluator never reached a fixed point and
+ * the clip should not be shipped. Bare Juggle settles within a few laps; the
+ * check stays so any stateful node added to the graph is caught.
  */
 export const MAX_WARMUP_LAPS = 40;
 
 /**
  * Consecutive laps that must start from an identical buffer before the
- * warm-up calls it settled. More than one, because the ghost set above grows
- * a few LEDs at a time and two neighbouring laps routinely match by
- * coincidence while it is still filling in.
+ * warm-up calls it settled. More than one, because two neighbouring laps can
+ * match by coincidence while state is still settling.
  */
 export const STABLE_LAPS_REQUIRED = 3;
 
@@ -115,14 +108,19 @@ export function phaseForFrame(index: number): number {
 }
 
 /**
- * The `tick` to hand evaluateSharedPattern for a frame index. evaluateGraph
- * converts it back with `const t = tick / 60`, so this is "frames at an
+ * The `tick` to hand the evaluator for a frame index. It converts it back
+ * with `const t = tick / 60`, so this is "frames at an
  * assumed 60fps" rather than seconds. Deliberately NOT wrapped at FRAME_COUNT:
  * warm-up laps must advance real time, and every sinusoid is periodic in
  * LOOP_SECONDS anyway.
+ *
+ * Sampled half a frame in. Juggle accumulates its phase pass by pass, so a
+ * later lap carries float error of about 1e-13; at t = 0 exactly, dot 0 sits
+ * at x = 15.5, where that error flips its rounding and the wrap lands a pixel
+ * out. Half a frame in, nothing sits on a rounding edge.
  */
 export function tickForFrame(index: number): number {
-  return ((index * LOOP_SECONDS) / FRAME_COUNT) * 60;
+  return (((index + 0.5) * LOOP_SECONDS) / FRAME_COUNT) * 60;
 }
 
 type Keyframe = { at: number; value: number };
@@ -132,14 +130,9 @@ type Keyframe = { at: number; value: number };
  * countAt() rounds to the integer the node actually receives — which is
  * exactly how the real slider behaves under a drag.
  *
- * The flat sections at each end are load-bearing. Dots 1–7 vanish the instant
- * `count` drops, leaving seven trails that need roughly ten evaluated frames
- * at FADE to reach black. Holding 1 for the last 10% of the lap (24 frames)
- * guarantees the frame before the cut is a lone dot on black, matching the
- * frame after it.
- *
- * Editing these: keep the first and last entries at value 1, and keep the
- * trailing hold at least ~15 frames wide.
+ * The flat sections at each end hold a lone dot either side of the cut, so
+ * the wrap reads as one continuous movement. Keep the first and last entries
+ * at value 1.
  */
 export const SLIDER_PATH: Keyframe[] = [
   { at: 0.0, value: COUNT_MIN },
@@ -175,56 +168,22 @@ export function countAt(phase: number): number {
 }
 
 /**
- * A minimal Juggle → Matrix Output graph. evaluateGraph renders only what
- * reaches an explicit terminal, so the MatrixOutput node is required, not
- * decorative.
+ * Juggle → LED output. The evaluator renders only what reaches an explicit
+ * terminal, so the output node is required, not decorative.
  *
- * `stateId` must stay constant for the whole of a run: evalJuggle keys its
- * persistent trail buffer off the node id, so rebuilding the graph each frame
- * with a fresh id would reset the trail on every frame. It is a parameter
- * only so that two runs can coexist — the dev page's live preview and a
- * capture pass would otherwise trample each other's trail buffer.
+ * Node ids are prefixed with `stateId` so a run's graph is stable across
+ * frames; the compositor also gives each run its own evaluator namespace, so
+ * the dev page's live preview and a capture pass never share Juggle's phase.
  */
 export function juggleGraph(
   count: number,
   stateId = "hero-loop",
 ): { nodes: StudioNode[]; edges: StudioEdge[] } {
-  const nodes: StudioNode[] = [
-    {
-      id: stateId,
-      data: {
-        label: "Juggle",
-        nodeType: "Juggle",
-        category: "pattern",
-        properties: {
-          speed: SPEED_SLIDER,
-          count,
-          fade: FADE,
-          palette: PALETTE,
-          seed: SEED,
-        },
-      },
-    },
-    {
-      id: `${stateId}-out`,
-      data: {
-        label: "Matrix Output",
-        nodeType: "MatrixOutput",
-        category: "output",
-        properties: { width: GRID, height: GRID },
-      },
-    },
-  ];
-
-  const edges: StudioEdge[] = [
-    {
-      id: `${stateId}-edge`,
-      source: stateId,
-      target: `${stateId}-out`,
-      sourceHandle: "frame",
-      targetHandle: "frame",
-    },
-  ];
-
+  const out = `${stateId}-out`;
+  const nodes = [
+    { id: stateId, data: { label: "Juggle", nodeType: "Juggle", category: "pattern", properties: { speed: SPEED_SLIDER, count, palette: PALETTE, seed: SEED } } },
+    { id: out, data: { label: "LED output", nodeType: "MatrixOutput", category: "output", properties: { form: "matrix", width: GRID, height: GRID } } },
+  ] as StudioNode[];
+  const edges = [{ id: `${stateId}-edge`, source: stateId, target: out, sourceHandle: "frame", targetHandle: "frame" }] as StudioEdge[];
   return { nodes, edges };
 }
