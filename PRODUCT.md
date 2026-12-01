@@ -22,15 +22,15 @@ Patch a pattern visually and get real FastLED firmware out the other end. Nodes 
 
 ## Operating Context
 
-- **The published product** is the desktop beta, v0.8.0 (November 16, 2026) at the time of writing, for Windows, macOS (Apple Silicon, plus a separate Intel build) and Linux. Builds are not yet code-signed or notarized, and must only be downloaded from the official GitHub release page. Version and URLs live in `src/lib/app-release.ts`.
-- **The hardware workspaces** (Hardware, Graph, Upload and Build Diagram: board and parts selection, pin assignments, compile/flash over USB via a local helper, and printable wiring plans) are on the app's `main` branch; there is no separate Hardware branch. v0.8.0 is the first release that carries them, so the site presents them without a preview label. The "Learn the Studio" tutorials (`/tutorials`) are filmed on this version.
-- **The pattern library** (`/patterns`) holds 62 published patterns, mostly first-party built-ins. Each pattern is a `.fastled-pattern.json` file. Detail pages evaluate the graph live in the browser, can be driven by local music or the room mic, and offer the file for download.
+- **The published product** is v1.0.5 (December 1, 2026) at the time of writing, for Windows (from the Microsoft Store, or a portable zip from GitHub), macOS (Apple Silicon, plus a separate Intel build) and Linux. The GitHub builds are not code-signed or notarized, and must only be downloaded from the official GitHub release page. Version and URLs live in `src/lib/app-release.ts`.
+- **The hardware workspaces** (Hardware, Graph, Upload and Build Diagram: board and parts selection, pin assignments, compile/flash over USB via a local helper, and printable wiring plans) are on the app's `main` branch; there is no separate Hardware branch. v0.8.0 was the first release to carry them, so the site presents them without a preview label. The "Learn the Studio" tutorials (`/tutorials`) were filmed on v0.8.0.
+- **The pattern library** (`/patterns`) holds the app's 153 built-in patterns plus approved community uploads. Each pattern is a `.fastled-pattern.json` file. Detail pages evaluate the graph live in the browser, can be driven by local music or the room mic, and offer the file for download.
 - **Sharing**: makers sign in, upload a pattern exported or shared from Design Studio, and a moderator approves it on the review bench before it is published.
 - **Hosting**: Next.js 16 on Cloudflare Workers via OpenNext, with Supabase for auth, Postgres (RLS) and private storage.
 
 ## Capabilities and Constraints
 
-- App facts the site may cite (from the app README at the commit noted in `docs/devel/hardware-site-content.md`): 232 modules, 73 included patterns, 16 transition styles, Stage View on F10. Refresh counts and screenshots together when the app changes.
+- App facts the site may cite (from the app README at v1.0.5): 233 modules, 153 included patterns, 21 transition styles, Stage View on F10. `/nodes` carries the app's Node Reference, synced by `scripts/app-sync/sync.mjs`. Refresh counts and screenshots together when the app changes.
 - Hardware support claims belong in the linked beta support matrix. A passing preview or compile does not establish hardware support; untested configurations are experimental.
 - Terminology: "pattern" is the shared file and gallery item; "project" is the full app document. The gallery is the **pattern library**: an included library that invites community uploads, not yet a community of many makers.
 - Open: how a downloaded `.fastled-pattern.json` is opened in the app. Do not describe an import path until it is confirmed.

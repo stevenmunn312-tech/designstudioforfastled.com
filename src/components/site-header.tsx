@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/#download", label: "Download" },
   { href: "/patterns", label: "Patterns" },
   { href: "/projects", label: "Projects" },
+  { href: "/nodes", label: "Nodes" },
   { href: "/tutorials", label: "Tutorials" },
   { href: "/upload", label: "Upload project" },
 ];

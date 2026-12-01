@@ -1,0 +1,683 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 1048" width="708" height="1048" role="img" aria-label="Name the controller the patch is built for">
+<rect width="708" height="1048" fill="#0d0f12"/>
+<defs><pattern id="canvas-dots" width="20" height="20" patternUnits="userSpaceOnUse" x="0" y="0"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.04)"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#canvas-dots)"/>
+<defs>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#000" flood-opacity="0.24"/></filter>
+<filter id="grey"><feColorMatrix type="saturate" values="0"/></filter>
+<linearGradient id="headerGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<g id="lamp-6.94x6.94"><rect x="-2.78" y="-1.53" width="12.49" height="9.99" rx="5.00" fill-opacity="0.34"/><rect width="6.94" height="6.94" rx="1.53"/></g>
+<g id="lamp-8.25x8.25"><rect x="-3.30" y="-1.81" width="14.85" height="11.88" rx="5.94" fill-opacity="0.34"/><rect width="8.25" height="8.25" rx="1.81"/></g>
+</defs>
+<path d="M284,324 C329,324 339,384 384,384" fill="none" stroke="#47c9ea" stroke-width="6" opacity="0.14" stroke-linecap="round"/>
+<path d="M284,324 C329,324 339,384 384,384" fill="none" stroke="#47c9ea" stroke-width="2.5" opacity="0.45" stroke-linecap="round"/>
+<path d="M284,324 C329,324 339,384 384,384" fill="none" stroke="#47c9ea" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="384" cy="384" r="3" fill="#47c9ea"/>
+<g transform="translate(44,664)">
+<defs><linearGradient id="tint-output" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#372946"/><stop offset="1" stop-color="#1f242b"/></linearGradient></defs>
+<rect x="0" y="0" width="240" height="340" rx="8" fill="#1f242b" filter="url(#shadow)"/>
+<rect x="0" y="0" width="240" height="340" rx="8" fill="url(#tint-output)"/>
+<path d="M0,32 L0,8 Q0,0 8,0 L232,0 Q240,0 240,8 L240,32 Z" fill="#c947ea"/>
+<rect x="1" y="32" width="238" height="12" fill="url(#headerGlow)" opacity="0.18"/>
+<text x="8" y="21" font-family="'Audiowide','Trebuchet MS','Arial Black',sans-serif" font-size="14" font-weight="600" fill="#000">Board</text>
+<rect x="135.6" y="8" width="26.4" height="16" rx="8" fill="rgba(0,0,0,0.14)" stroke="rgba(255,255,255,0.14)"/>
+<text x="148.79999999999998" y="19.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="9" letter-spacing="0.08em" fill="#000">OUT</text>
+<circle cx="172" cy="16" r="2" fill="rgba(255,255,255,0.96)" opacity="0.2"/>
+<circle cx="179" cy="16" r="2" fill="rgba(255,255,255,0.96)" opacity="0.12"/>
+<circle cx="186" cy="16" r="2" fill="rgba(255,255,255,0.96)" opacity="0.08"/>
+<rect x="194" y="7" width="18" height="18" rx="4" fill="rgba(0,0,0,0.14)"/>
+<text x="203" y="20.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="13" font-weight="700" fill="rgba(0,0,0,0.82)">−</text>
+<rect x="214" y="7" width="18" height="18" rx="4" fill="rgba(0,0,0,0.14)"/>
+<text x="223" y="20.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="13" font-weight="700" fill="rgba(0,0,0,0.82)">×</text>
+<rect x="8" y="40" width="224" height="120" rx="4" fill="none" stroke="rgba(255,255,255,0.1)" stroke-dasharray="4 3"/>
+<text x="120" y="56" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="10" font-style="italic" fill="#a0a0a0">board · port · upload</text>
+<line x1="8" y1="168.5" x2="232" y2="168.5" stroke="rgba(255,255,255,0.05)"/>
+<text x="8" y="189" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0" letter-spacing="0.03em">▸ LED DATA LINE</text>
+<text x="8" y="212" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0" letter-spacing="0.03em">▸ NETWORK</text>
+<text x="8" y="233" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">brightness</text>
+<g>
+<rect x="98" y="227" width="72" height="4" rx="2" fill="#cfd2d6" opacity="0.85"/>
+<rect x="98" y="227" width="36.1" height="4" rx="2" fill="#d633ff"/>
+<circle cx="134.1" cy="229" r="6" fill="#d633ff"/>
+<text x="210" y="233" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#e0e0e0" text-anchor="end">128</text>
+</g>
+<text x="224" y="233" text-anchor="middle" font-size="11" opacity="0.6" filter="url(#grey)">📌</text>
+<text x="8" y="252" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">overclock</text>
+<g>
+<rect x="98" y="246" width="72" height="4" rx="2" fill="#cfd2d6" opacity="0.85"/>
+<rect x="98" y="246" width="0.0" height="4" rx="2" fill="#d633ff"/>
+<circle cx="98.0" cy="248" r="6" fill="#d633ff"/>
+<text x="210" y="252" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#e0e0e0" text-anchor="end">1</text>
+</g>
+<text x="224" y="252" text-anchor="middle" font-size="11" opacity="0.6" filter="url(#grey)">📌</text>
+<text x="8" y="271" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">frame rate</text>
+<g>
+<rect x="98" y="265" width="72" height="4" rx="2" fill="#cfd2d6" opacity="0.85"/>
+<rect x="98" y="265" width="35.7" height="4" rx="2" fill="#d633ff"/>
+<circle cx="133.7" cy="267" r="6" fill="#d633ff"/>
+<text x="210" y="271" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#e0e0e0" text-anchor="end">60</text>
+</g>
+<text x="224" y="271" text-anchor="middle" font-size="11" opacity="0.6" filter="url(#grey)">📌</text>
+<text x="8" y="290" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">power cap</text>
+<g>
+<rect x="98" y="279.5" width="13" height="13" rx="2.5" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.4)"/>
+</g>
+<text x="224" y="290" text-anchor="middle" font-size="11" opacity="0.6" filter="url(#grey)">📌</text>
+<text x="8" y="309" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">milliamps</text>
+<g>
+<rect x="98" y="303" width="72" height="4" rx="2" fill="#cfd2d6" opacity="0.85"/>
+<rect x="98" y="303" width="6.9" height="4" rx="2" fill="#d633ff"/>
+<circle cx="104.9" cy="305" r="6" fill="#d633ff"/>
+<text x="210" y="309" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#e0e0e0" text-anchor="end">2000</text>
+</g>
+<text x="224" y="309" text-anchor="middle" font-size="11" opacity="0.6" filter="url(#grey)">📌</text>
+<text x="8" y="328" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">telemetry</text>
+<g>
+<rect x="98" y="317.5" width="13" height="13" rx="2.5" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.4)"/>
+</g>
+<text x="224" y="328" text-anchor="middle" font-size="11" opacity="0.6" filter="url(#grey)">📌</text>
+<rect x="0.5" y="0.5" width="239" height="339" rx="7.5" fill="none" stroke="rgba(255,255,255,0.1)"/>
+</g>
+<g transform="translate(44,44)">
+<defs><linearGradient id="tint-pattern" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#253e4a"/><stop offset="1" stop-color="#1f242b"/></linearGradient></defs>
+<rect x="0" y="0" width="240" height="400" rx="8" fill="#1f242b" filter="url(#shadow)"/>
+<rect x="0" y="0" width="240" height="400" rx="8" fill="url(#tint-pattern)"/>
+<path d="M0,32 L0,8 Q0,0 8,0 L232,0 Q240,0 240,8 L240,32 Z" fill="#47c9ea"/>
+<rect x="1" y="32" width="238" height="12" fill="url(#headerGlow)" opacity="0.18"/>
+<text x="8" y="21" font-family="'Audiowide','Trebuchet MS','Arial Black',sans-serif" font-size="14" font-weight="600" fill="#000">Pride 2015</text>
+<rect x="135.6" y="8" width="26.4" height="16" rx="8" fill="rgba(0,0,0,0.14)" stroke="rgba(255,255,255,0.14)"/>
+<text x="148.79999999999998" y="19.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="9" letter-spacing="0.08em" fill="#000">PAT</text>
+<circle cx="172" cy="16" r="2" fill="rgba(255,255,255,0.96)" opacity="0.2"/>
+<circle cx="179" cy="16" r="2" fill="rgba(255,255,255,0.96)" opacity="0.12"/>
+<circle cx="186" cy="16" r="2" fill="rgba(255,255,255,0.96)" opacity="0.08"/>
+<rect x="194" y="7" width="18" height="18" rx="4" fill="rgba(0,0,0,0.14)"/>
+<text x="203" y="20.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="13" font-weight="700" fill="rgba(0,0,0,0.82)">−</text>
+<rect x="214" y="7" width="18" height="18" rx="4" fill="rgba(0,0,0,0.14)"/>
+<text x="223" y="20.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="13" font-weight="700" fill="rgba(0,0,0,0.82)">×</text>
+<rect x="8" y="40" width="224" height="224" rx="4" fill="#0d0f12" stroke="rgba(255,255,255,0.1)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="44.47" fill="rgb(45,38,0)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="44.47" fill="rgb(33,29,0)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="44.47" fill="rgb(152,140,2)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="44.47" fill="rgb(105,102,1)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="44.47" fill="rgb(22,22,0)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="44.47" fill="rgb(78,89,1)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="44.47" fill="rgb(140,175,2)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="44.47" fill="rgb(33,49,0)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="44.47" fill="rgb(22,39,0)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="44.47" fill="rgb(92,183,2)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="44.47" fill="rgb(52,128,1)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="44.47" fill="rgb(9,27,0)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="44.47" fill="rgb(31,115,1)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="44.47" fill="rgb(48,220,2)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="44.47" fill="rgb(8,58,0)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="44.47" fill="rgb(4,50,0)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="58.34" fill="rgb(7,229,2)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="58.34" fill="rgb(1,146,4)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="58.34" fill="rgb(0,30,1)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="58.34" fill="rgb(1,124,10)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="58.34" fill="rgb(2,218,24)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="58.34" fill="rgb(0,53,8)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="58.34" fill="rgb(0,46,8)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="58.34" fill="rgb(2,191,42)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="58.34" fill="rgb(1,115,31)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="58.34" fill="rgb(0,24,7)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="58.34" fill="rgb(1,102,37)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="58.34" fill="rgb(2,171,69)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="58.34" fill="rgb(0,40,18)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="58.34" fill="rgb(0,38,19)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="58.34" fill="rgb(2,145,94)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="58.34" fill="rgb(1,81,62)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="72.22" fill="rgb(0,16,16)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="72.22" fill="rgb(1,64,81)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="72.22" fill="rgb(2,94,142)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="72.22" fill="rgb(0,19,38)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="72.22" fill="rgb(0,18,42)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="72.22" fill="rgb(2,57,184)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="72.22" fill="rgb(1,27,111)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="72.22" fill="rgb(0,4,27)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="72.22" fill="rgb(1,13,134)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="72.22" fill="rgb(2,7,228)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="72.22" fill="rgb(1,0,53)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="72.22" fill="rgb(2,0,59)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="72.22" fill="rgb(18,2,224)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="72.22" fill="rgb(13,1,120)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="72.22" fill="rgb(4,0,27)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="72.22" fill="rgb(23,1,129)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="86.09" fill="rgb(42,2,190)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="86.09" fill="rgb(10,0,42)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="86.09" fill="rgb(15,0,49)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="86.09" fill="rgb(65,2,179)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="86.09" fill="rgb(37,1,93)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="86.09" fill="rgb(10,0,21)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="86.09" fill="rgb(52,1,103)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="86.09" fill="rgb(83,2,146)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="86.09" fill="rgb(19,0,31)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="86.09" fill="rgb(27,0,38)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="86.09" fill="rgb(110,2,137)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="86.09" fill="rgb(59,1,68)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="86.09" fill="rgb(16,0,16)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="86.09" fill="rgb(83,1,77)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="86.09" fill="rgb(125,2,102)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="86.09" fill="rgb(28,0,21)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="99.97" fill="rgb(41,0,27)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="99.97" fill="rgb(155,2,93)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="99.97" fill="rgb(81,1,42)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="99.97" fill="rgb(22,0,10)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="99.97" fill="rgb(115,1,49)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="99.97" fill="rgb(163,2,60)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="99.97" fill="rgb(36,0,11)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="99.97" fill="rgb(56,0,15)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="99.97" fill="rgb(200,2,48)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="99.97" fill="rgb(99,1,19)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="99.97" fill="rgb(28,0,4)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="99.97" fill="rgb(149,1,18)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="99.97" fill="rgb(202,2,17)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="99.97" fill="rgb(43,0,2)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="99.97" fill="rgb(72,0,2)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="99.97" fill="rgb(249,2,2)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="113.84" fill="rgb(111,4,1)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="113.84" fill="rgb(32,1,0)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="113.84" fill="rgb(156,15,2)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="113.84" fill="rgb(194,23,2)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="113.84" fill="rgb(38,6,0)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="113.84" fill="rgb(62,13,0)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="113.84" fill="rgb(203,49,2)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="113.84" fill="rgb(87,25,1)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="113.84" fill="rgb(26,8,0)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="113.84" fill="rgb(127,48,2)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="113.84" fill="rgb(150,64,2)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="113.84" fill="rgb(29,14,0)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="113.84" fill="rgb(52,27,0)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="113.84" fill="rgb(168,94,2)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="113.84" fill="rgb(72,44,1)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="113.84" fill="rgb(23,15,0)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="127.72" fill="rgb(119,82,2)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="127.72" fill="rgb(140,100,2)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="127.72" fill="rgb(28,21,0)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="127.72" fill="rgb(54,43,0)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="127.72" fill="rgb(168,142,2)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="127.72" fill="rgb(70,62,1)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="127.72" fill="rgb(24,22,0)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="127.72" fill="rgb(122,119,2)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="127.72" fill="rgb(137,137,2)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="127.72" fill="rgb(24,28,0)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="127.72" fill="rgb(48,60,0)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="127.72" fill="rgb(128,189,2)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="127.72" fill="rgb(47,78,1)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="127.72" fill="rgb(14,28,0)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="127.72" fill="rgb(63,155,2)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="127.72" fill="rgb(61,172,2)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="141.59" fill="rgb(9,36,0)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="141.59" fill="rgb(17,78,1)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="141.59" fill="rgb(34,237,2)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="141.59" fill="rgb(9,94,1)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="141.59" fill="rgb(1,36,0)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="141.59" fill="rgb(2,188,2)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="141.59" fill="rgb(2,190,9)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="141.59" fill="rgb(0,36,3)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="141.59" fill="rgb(1,82,9)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="141.59" fill="rgb(2,221,33)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="141.59" fill="rgb(1,80,14)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="141.59" fill="rgb(0,31,6)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="141.59" fill="rgb(2,154,40)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="141.59" fill="rgb(2,150,46)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="141.59" fill="rgb(0,28,9)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="141.59" fill="rgb(1,67,27)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="155.47" fill="rgb(2,173,81)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="155.47" fill="rgb(1,61,31)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="155.47" fill="rgb(0,23,15)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="155.47" fill="rgb(2,112,86)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="155.47" fill="rgb(2,97,96)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="155.47" fill="rgb(0,17,20)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="155.47" fill="rgb(1,39,58)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="155.47" fill="rgb(2,86,169)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="155.47" fill="rgb(1,26,62)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="155.47" fill="rgb(0,9,30)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="155.47" fill="rgb(2,40,162)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="155.47" fill="rgb(2,25,164)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="155.47" fill="rgb(0,3,33)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="155.47" fill="rgb(1,3,97)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="155.47" fill="rgb(3,2,251)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="155.47" fill="rgb(4,1,82)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="169.34" fill="rgb(3,0,37)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="169.34" fill="rgb(20,2,185)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="169.34" fill="rgb(24,2,161)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="169.34" fill="rgb(5,0,30)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="169.34" fill="rgb(19,1,85)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="169.34" fill="rgb(52,2,200)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="169.34" fill="rgb(19,0,63)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="169.34" fill="rgb(10,0,31)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="169.34" fill="rgb(60,2,150)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="169.34" fill="rgb(57,2,123)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="169.34" fill="rgb(11,0,23)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="169.34" fill="rgb(39,1,69)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="169.34" fill="rgb(97,2,156)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="169.34" fill="rgb(33,0,46)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="169.34" fill="rgb(18,0,24)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="169.34" fill="rgb(99,2,114)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="183.22" fill="rgb(87,2,91)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="183.22" fill="rgb(18,0,16)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="183.22" fill="rgb(61,1,49)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="183.22" fill="rgb(144,2,109)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="183.22" fill="rgb(46,0,30)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="183.22" fill="rgb(28,0,17)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="183.22" fill="rgb(141,2,74)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="183.22" fill="rgb(115,2,57)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="183.22" fill="rgb(24,0,10)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="183.22" fill="rgb(83,1,30)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="183.22" fill="rgb(189,2,61)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="183.22" fill="rgb(59,0,16)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="183.22" fill="rgb(37,0,8)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="183.22" fill="rgb(183,2,35)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="183.22" fill="rgb(145,1,23)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="183.22" fill="rgb(30,0,3)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="197.09" fill="rgb(106,1,10)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="197.09" fill="rgb(236,2,14)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="197.09" fill="rgb(70,0,1)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="197.09" fill="rgb(46,0,0)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="197.09" fill="rgb(215,8,2)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="197.09" fill="rgb(156,9,1)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="197.09" fill="rgb(30,2,0)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="197.09" fill="rgb(108,13,1)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="197.09" fill="rgb(214,34,2)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="197.09" fill="rgb(58,11,0)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="197.09" fill="rgb(39,9,0)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="197.09" fill="rgb(174,50,2)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="197.09" fill="rgb(122,39,1)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="197.09" fill="rgb(23,9,0)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="197.09" fill="rgb(87,37,1)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="197.09" fill="rgb(165,81,2)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="210.97" fill="rgb(44,23,0)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="210.97" fill="rgb(34,19,0)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="210.97" fill="rgb(152,90,2)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="210.97" fill="rgb(104,67,1)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="210.97" fill="rgb(22,15,0)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="210.97" fill="rgb(86,61,1)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="210.97" fill="rgb(162,124,2)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="210.97" fill="rgb(43,34,0)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="210.97" fill="rgb(34,29,0)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="210.97" fill="rgb(153,134,2)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="210.97" fill="rgb(102,94,1)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="210.97" fill="rgb(21,20,0)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="210.97" fill="rgb(88,88,1)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="210.97" fill="rgb(148,169,2)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="210.97" fill="rgb(35,45,0)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="210.97" fill="rgb(27,40,0)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="224.84" fill="rgb(108,179,2)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="224.84" fill="rgb(59,118,1)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="224.84" fill="rgb(11,26,0)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="224.84" fill="rgb(41,116,1)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="224.84" fill="rgb(57,211,2)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="224.84" fill="rgb(11,54,0)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="224.84" fill="rgb(7,52,0)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="224.84" fill="rgb(22,225,2)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="224.84" fill="rgb(4,144,1)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="224.84" fill="rgb(0,31,0)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="224.84" fill="rgb(1,134,6)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="224.84" fill="rgb(2,222,16)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="224.84" fill="rgb(0,52,5)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="224.84" fill="rgb(0,50,7)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="224.84" fill="rgb(2,202,36)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="224.84" fill="rgb(1,115,25)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="238.72" fill="rgb(0,25,6)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="238.72" fill="rgb(1,111,34)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="238.72" fill="rgb(2,176,60)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="238.72" fill="rgb(0,40,16)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="238.72" fill="rgb(0,41,18)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="238.72" fill="rgb(2,160,81)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="238.72" fill="rgb(1,83,54)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="238.72" fill="rgb(0,18,14)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="238.72" fill="rgb(1,75,74)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="238.72" fill="rgb(2,108,127)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="238.72" fill="rgb(0,21,32)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="238.72" fill="rgb(0,22,40)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="238.72" fill="rgb(2,73,172)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="238.72" fill="rgb(1,31,101)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="238.72" fill="rgb(0,6,25)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="238.72" fill="rgb(1,20,133)"/>
+<use href="#lamp-6.94x6.94" x="12.47" y="252.59" fill="rgb(2,21,210)"/>
+<use href="#lamp-6.94x6.94" x="26.34" y="252.59" fill="rgb(0,1,50)"/>
+<use href="#lamp-6.94x6.94" x="40.22" y="252.59" fill="rgb(1,0,64)"/>
+<use href="#lamp-6.94x6.94" x="54.09" y="252.59" fill="rgb(11,2,233)"/>
+<use href="#lamp-6.94x6.94" x="67.97" y="252.59" fill="rgb(9,1,120)"/>
+<use href="#lamp-6.94x6.94" x="81.84" y="252.59" fill="rgb(3,0,29)"/>
+<use href="#lamp-6.94x6.94" x="95.72" y="252.59" fill="rgb(20,1,135)"/>
+<use href="#lamp-6.94x6.94" x="109.59" y="252.59" fill="rgb(34,2,194)"/>
+<use href="#lamp-6.94x6.94" x="123.47" y="252.59" fill="rgb(9,0,41)"/>
+<use href="#lamp-6.94x6.94" x="137.34" y="252.59" fill="rgb(13,0,53)"/>
+<use href="#lamp-6.94x6.94" x="151.22" y="252.59" fill="rgb(58,2,188)"/>
+<use href="#lamp-6.94x6.94" x="165.09" y="252.59" fill="rgb(32,1,93)"/>
+<use href="#lamp-6.94x6.94" x="178.97" y="252.59" fill="rgb(9,0,23)"/>
+<use href="#lamp-6.94x6.94" x="192.84" y="252.59" fill="rgb(49,1,111)"/>
+<use href="#lamp-6.94x6.94" x="206.72" y="252.59" fill="rgb(76,2,150)"/>
+<use href="#lamp-6.94x6.94" x="220.59" y="252.59" fill="rgb(17,0,31)"/>
+<rect x="214" y="42" width="16" height="14" rx="3" fill="rgba(0,0,0,0.45)"/>
+<text x="222" y="52" text-anchor="middle" font-size="9" fill="#a0a0a0">▾</text>
+<circle cx="240" cy="280" r="9" fill="#5ad1ff" opacity="0.22"/>
+<circle cx="240" cy="280" r="6" fill="#5ad1ff"/>
+<text x="222" y="284" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0" text-anchor="end">Frame</text>
+<line x1="8" y1="300.5" x2="232" y2="300.5" stroke="rgba(255,255,255,0.05)"/>
+<text x="8" y="322" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">Expose input…</text>
+<text x="8" y="344" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">speed</text>
+<g>
+<rect x="98" y="338" width="72" height="4" rx="2" fill="#cfd2d6" opacity="0.85"/>
+<rect x="98" y="338" width="28.8" height="4" rx="2" fill="#d633ff"/>
+<circle cx="126.8" cy="340" r="6" fill="#d633ff"/>
+<text x="210" y="344" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#e0e0e0" text-anchor="end">0.4</text>
+</g>
+<text x="224" y="344" text-anchor="middle" font-size="11" opacity="0.6" filter="url(#grey)">📌</text>
+<text x="8" y="363" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">scale</text>
+<g>
+<rect x="98" y="357" width="72" height="4" rx="2" fill="#cfd2d6" opacity="0.85"/>
+<rect x="98" y="357" width="28.8" height="4" rx="2" fill="#d633ff"/>
+<circle cx="126.8" cy="359" r="6" fill="#d633ff"/>
+<text x="210" y="363" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#e0e0e0" text-anchor="end">0.4</text>
+</g>
+<text x="224" y="363" text-anchor="middle" font-size="11" opacity="0.6" filter="url(#grey)">📌</text>
+<text x="8" y="385" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">palette</text>
+<g>
+<rect x="98" y="370" width="112" height="22" rx="4" fill="#0d0f12" stroke="rgba(255,255,255,0.1)"/>
+<text x="102" y="385" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#e0e0e0">none</text>
+<path d="M198,379 l3.5,4 l3.5,-4" fill="none" stroke="#e0e0e0" stroke-width="1.3"/>
+</g>
+<text x="224" y="385" text-anchor="middle" font-size="11" opacity="0.6" filter="url(#grey)">📌</text>
+<rect x="0.5" y="0.5" width="239" height="399" rx="7.5" fill="none" stroke="rgba(255,255,255,0.1)"/>
+</g>
+<g transform="translate(384,64)">
+<defs><linearGradient id="tint-output" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#372946"/><stop offset="1" stop-color="#1f242b"/></linearGradient></defs>
+<rect x="0" y="0" width="280" height="539" rx="8" fill="#1f242b" filter="url(#shadow)"/>
+<rect x="0" y="0" width="280" height="539" rx="8" fill="url(#tint-output)"/>
+<path d="M0,32 L0,8 Q0,0 8,0 L272,0 Q280,0 280,8 L280,32 Z" fill="#c947ea"/>
+<rect x="1" y="32" width="278" height="12" fill="url(#headerGlow)" opacity="0.18"/>
+<text x="8" y="21" font-family="'Audiowide','Trebuchet MS','Arial Black',sans-serif" font-size="14" font-weight="600" fill="#000">LED Matrix</text>
+<rect x="175.6" y="8" width="26.4" height="16" rx="8" fill="rgba(0,0,0,0.14)" stroke="rgba(255,255,255,0.14)"/>
+<text x="188.79999999999998" y="19.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="9" letter-spacing="0.08em" fill="#000">OUT</text>
+<circle cx="212" cy="16" r="2" fill="rgba(255,255,255,0.96)" opacity="0.2"/>
+<circle cx="219" cy="16" r="2" fill="rgba(255,255,255,0.96)" opacity="0.12"/>
+<circle cx="226" cy="16" r="2" fill="rgba(255,255,255,0.96)" opacity="0.08"/>
+<rect x="234" y="7" width="18" height="18" rx="4" fill="rgba(0,0,0,0.14)"/>
+<text x="243" y="20.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="13" font-weight="700" fill="rgba(0,0,0,0.82)">−</text>
+<rect x="254" y="7" width="18" height="18" rx="4" fill="rgba(0,0,0,0.14)"/>
+<text x="263" y="20.5" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="13" font-weight="700" fill="rgba(0,0,0,0.82)">×</text>
+<rect x="8" y="40" width="264" height="264" rx="3" fill="#0b0d10" stroke="rgba(255,255,255,0.06)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="44.13" fill="rgb(45,38,0)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="44.13" fill="rgb(33,29,0)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="44.13" fill="rgb(152,140,2)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="44.13" fill="rgb(105,102,1)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="44.13" fill="rgb(22,22,0)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="44.13" fill="rgb(78,89,1)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="44.13" fill="rgb(140,175,2)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="44.13" fill="rgb(33,49,0)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="44.13" fill="rgb(22,39,0)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="44.13" fill="rgb(92,183,2)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="44.13" fill="rgb(52,128,1)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="44.13" fill="rgb(9,27,0)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="44.13" fill="rgb(31,115,1)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="44.13" fill="rgb(48,220,2)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="44.13" fill="rgb(8,58,0)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="44.13" fill="rgb(4,50,0)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="60.63" fill="rgb(7,229,2)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="60.63" fill="rgb(1,146,4)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="60.63" fill="rgb(0,30,1)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="60.63" fill="rgb(1,124,10)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="60.63" fill="rgb(2,218,24)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="60.63" fill="rgb(0,53,8)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="60.63" fill="rgb(0,46,8)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="60.63" fill="rgb(2,191,42)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="60.63" fill="rgb(1,115,31)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="60.63" fill="rgb(0,24,7)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="60.63" fill="rgb(1,102,37)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="60.63" fill="rgb(2,171,69)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="60.63" fill="rgb(0,40,18)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="60.63" fill="rgb(0,38,19)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="60.63" fill="rgb(2,145,94)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="60.63" fill="rgb(1,81,62)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="77.13" fill="rgb(0,16,16)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="77.13" fill="rgb(1,64,81)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="77.13" fill="rgb(2,94,142)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="77.13" fill="rgb(0,19,38)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="77.13" fill="rgb(0,18,42)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="77.13" fill="rgb(2,57,184)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="77.13" fill="rgb(1,27,111)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="77.13" fill="rgb(0,4,27)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="77.13" fill="rgb(1,13,134)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="77.13" fill="rgb(2,7,228)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="77.13" fill="rgb(1,0,53)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="77.13" fill="rgb(2,0,59)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="77.13" fill="rgb(18,2,224)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="77.13" fill="rgb(13,1,120)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="77.13" fill="rgb(4,0,27)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="77.13" fill="rgb(23,1,129)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="93.63" fill="rgb(42,2,190)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="93.63" fill="rgb(10,0,42)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="93.63" fill="rgb(15,0,49)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="93.63" fill="rgb(65,2,179)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="93.63" fill="rgb(37,1,93)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="93.63" fill="rgb(10,0,21)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="93.63" fill="rgb(52,1,103)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="93.63" fill="rgb(83,2,146)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="93.63" fill="rgb(19,0,31)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="93.63" fill="rgb(27,0,38)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="93.63" fill="rgb(110,2,137)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="93.63" fill="rgb(59,1,68)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="93.63" fill="rgb(16,0,16)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="93.63" fill="rgb(83,1,77)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="93.63" fill="rgb(125,2,102)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="93.63" fill="rgb(28,0,21)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="110.13" fill="rgb(41,0,27)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="110.13" fill="rgb(155,2,93)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="110.13" fill="rgb(81,1,42)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="110.13" fill="rgb(22,0,10)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="110.13" fill="rgb(115,1,49)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="110.13" fill="rgb(163,2,60)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="110.13" fill="rgb(36,0,11)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="110.13" fill="rgb(56,0,15)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="110.13" fill="rgb(200,2,48)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="110.13" fill="rgb(99,1,19)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="110.13" fill="rgb(28,0,4)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="110.13" fill="rgb(149,1,18)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="110.13" fill="rgb(202,2,17)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="110.13" fill="rgb(43,0,2)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="110.13" fill="rgb(72,0,2)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="110.13" fill="rgb(249,2,2)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="126.63" fill="rgb(111,4,1)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="126.63" fill="rgb(32,1,0)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="126.63" fill="rgb(156,15,2)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="126.63" fill="rgb(194,23,2)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="126.63" fill="rgb(38,6,0)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="126.63" fill="rgb(62,13,0)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="126.63" fill="rgb(203,49,2)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="126.63" fill="rgb(87,25,1)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="126.63" fill="rgb(26,8,0)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="126.63" fill="rgb(127,48,2)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="126.63" fill="rgb(150,64,2)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="126.63" fill="rgb(29,14,0)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="126.63" fill="rgb(52,27,0)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="126.63" fill="rgb(168,94,2)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="126.63" fill="rgb(72,44,1)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="126.63" fill="rgb(23,15,0)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="143.13" fill="rgb(119,82,2)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="143.13" fill="rgb(140,100,2)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="143.13" fill="rgb(28,21,0)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="143.13" fill="rgb(54,43,0)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="143.13" fill="rgb(168,142,2)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="143.13" fill="rgb(70,62,1)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="143.13" fill="rgb(24,22,0)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="143.13" fill="rgb(122,119,2)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="143.13" fill="rgb(137,137,2)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="143.13" fill="rgb(24,28,0)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="143.13" fill="rgb(48,60,0)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="143.13" fill="rgb(128,189,2)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="143.13" fill="rgb(47,78,1)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="143.13" fill="rgb(14,28,0)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="143.13" fill="rgb(63,155,2)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="143.13" fill="rgb(61,172,2)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="159.63" fill="rgb(9,36,0)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="159.63" fill="rgb(17,78,1)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="159.63" fill="rgb(34,237,2)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="159.63" fill="rgb(9,94,1)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="159.63" fill="rgb(1,36,0)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="159.63" fill="rgb(2,188,2)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="159.63" fill="rgb(2,190,9)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="159.63" fill="rgb(0,36,3)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="159.63" fill="rgb(1,82,9)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="159.63" fill="rgb(2,221,33)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="159.63" fill="rgb(1,80,14)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="159.63" fill="rgb(0,31,6)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="159.63" fill="rgb(2,154,40)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="159.63" fill="rgb(2,150,46)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="159.63" fill="rgb(0,28,9)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="159.63" fill="rgb(1,67,27)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="176.13" fill="rgb(2,173,81)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="176.13" fill="rgb(1,61,31)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="176.13" fill="rgb(0,23,15)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="176.13" fill="rgb(2,112,86)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="176.13" fill="rgb(2,97,96)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="176.13" fill="rgb(0,17,20)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="176.13" fill="rgb(1,39,58)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="176.13" fill="rgb(2,86,169)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="176.13" fill="rgb(1,26,62)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="176.13" fill="rgb(0,9,30)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="176.13" fill="rgb(2,40,162)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="176.13" fill="rgb(2,25,164)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="176.13" fill="rgb(0,3,33)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="176.13" fill="rgb(1,3,97)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="176.13" fill="rgb(3,2,251)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="176.13" fill="rgb(4,1,82)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="192.63" fill="rgb(3,0,37)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="192.63" fill="rgb(20,2,185)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="192.63" fill="rgb(24,2,161)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="192.63" fill="rgb(5,0,30)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="192.63" fill="rgb(19,1,85)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="192.63" fill="rgb(52,2,200)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="192.63" fill="rgb(19,0,63)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="192.63" fill="rgb(10,0,31)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="192.63" fill="rgb(60,2,150)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="192.63" fill="rgb(57,2,123)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="192.63" fill="rgb(11,0,23)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="192.63" fill="rgb(39,1,69)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="192.63" fill="rgb(97,2,156)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="192.63" fill="rgb(33,0,46)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="192.63" fill="rgb(18,0,24)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="192.63" fill="rgb(99,2,114)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="209.13" fill="rgb(87,2,91)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="209.13" fill="rgb(18,0,16)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="209.13" fill="rgb(61,1,49)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="209.13" fill="rgb(144,2,109)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="209.13" fill="rgb(46,0,30)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="209.13" fill="rgb(28,0,17)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="209.13" fill="rgb(141,2,74)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="209.13" fill="rgb(115,2,57)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="209.13" fill="rgb(24,0,10)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="209.13" fill="rgb(83,1,30)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="209.13" fill="rgb(189,2,61)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="209.13" fill="rgb(59,0,16)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="209.13" fill="rgb(37,0,8)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="209.13" fill="rgb(183,2,35)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="209.13" fill="rgb(145,1,23)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="209.13" fill="rgb(30,0,3)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="225.63" fill="rgb(106,1,10)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="225.63" fill="rgb(236,2,14)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="225.63" fill="rgb(70,0,1)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="225.63" fill="rgb(46,0,0)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="225.63" fill="rgb(215,8,2)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="225.63" fill="rgb(156,9,1)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="225.63" fill="rgb(30,2,0)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="225.63" fill="rgb(108,13,1)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="225.63" fill="rgb(214,34,2)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="225.63" fill="rgb(58,11,0)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="225.63" fill="rgb(39,9,0)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="225.63" fill="rgb(174,50,2)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="225.63" fill="rgb(122,39,1)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="225.63" fill="rgb(23,9,0)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="225.63" fill="rgb(87,37,1)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="225.63" fill="rgb(165,81,2)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="242.13" fill="rgb(44,23,0)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="242.13" fill="rgb(34,19,0)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="242.13" fill="rgb(152,90,2)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="242.13" fill="rgb(104,67,1)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="242.13" fill="rgb(22,15,0)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="242.13" fill="rgb(86,61,1)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="242.13" fill="rgb(162,124,2)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="242.13" fill="rgb(43,34,0)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="242.13" fill="rgb(34,29,0)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="242.13" fill="rgb(153,134,2)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="242.13" fill="rgb(102,94,1)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="242.13" fill="rgb(21,20,0)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="242.13" fill="rgb(88,88,1)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="242.13" fill="rgb(148,169,2)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="242.13" fill="rgb(35,45,0)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="242.13" fill="rgb(27,40,0)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="258.63" fill="rgb(108,179,2)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="258.63" fill="rgb(59,118,1)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="258.63" fill="rgb(11,26,0)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="258.63" fill="rgb(41,116,1)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="258.63" fill="rgb(57,211,2)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="258.63" fill="rgb(11,54,0)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="258.63" fill="rgb(7,52,0)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="258.63" fill="rgb(22,225,2)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="258.63" fill="rgb(4,144,1)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="258.63" fill="rgb(0,31,0)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="258.63" fill="rgb(1,134,6)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="258.63" fill="rgb(2,222,16)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="258.63" fill="rgb(0,52,5)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="258.63" fill="rgb(0,50,7)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="258.63" fill="rgb(2,202,36)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="258.63" fill="rgb(1,115,25)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="275.13" fill="rgb(0,25,6)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="275.13" fill="rgb(1,111,34)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="275.13" fill="rgb(2,176,60)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="275.13" fill="rgb(0,40,16)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="275.13" fill="rgb(0,41,18)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="275.13" fill="rgb(2,160,81)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="275.13" fill="rgb(1,83,54)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="275.13" fill="rgb(0,18,14)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="275.13" fill="rgb(1,75,74)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="275.13" fill="rgb(2,108,127)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="275.13" fill="rgb(0,21,32)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="275.13" fill="rgb(0,22,40)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="275.13" fill="rgb(2,73,172)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="275.13" fill="rgb(1,31,101)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="275.13" fill="rgb(0,6,25)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="275.13" fill="rgb(1,20,133)"/>
+<use href="#lamp-8.25x8.25" x="12.13" y="291.63" fill="rgb(2,21,210)"/>
+<use href="#lamp-8.25x8.25" x="28.63" y="291.63" fill="rgb(0,1,50)"/>
+<use href="#lamp-8.25x8.25" x="45.13" y="291.63" fill="rgb(1,0,64)"/>
+<use href="#lamp-8.25x8.25" x="61.63" y="291.63" fill="rgb(11,2,233)"/>
+<use href="#lamp-8.25x8.25" x="78.13" y="291.63" fill="rgb(9,1,120)"/>
+<use href="#lamp-8.25x8.25" x="94.63" y="291.63" fill="rgb(3,0,29)"/>
+<use href="#lamp-8.25x8.25" x="111.13" y="291.63" fill="rgb(20,1,135)"/>
+<use href="#lamp-8.25x8.25" x="127.63" y="291.63" fill="rgb(34,2,194)"/>
+<use href="#lamp-8.25x8.25" x="144.13" y="291.63" fill="rgb(9,0,41)"/>
+<use href="#lamp-8.25x8.25" x="160.63" y="291.63" fill="rgb(13,0,53)"/>
+<use href="#lamp-8.25x8.25" x="177.13" y="291.63" fill="rgb(58,2,188)"/>
+<use href="#lamp-8.25x8.25" x="193.63" y="291.63" fill="rgb(32,1,93)"/>
+<use href="#lamp-8.25x8.25" x="210.13" y="291.63" fill="rgb(9,0,23)"/>
+<use href="#lamp-8.25x8.25" x="226.63" y="291.63" fill="rgb(49,1,111)"/>
+<use href="#lamp-8.25x8.25" x="243.13" y="291.63" fill="rgb(76,2,150)"/>
+<use href="#lamp-8.25x8.25" x="259.63" y="291.63" fill="rgb(17,0,31)"/>
+<rect x="254" y="42" width="16" height="14" rx="3" fill="rgba(0,0,0,0.45)"/>
+<text x="262" y="52" text-anchor="middle" font-size="9" fill="#a0a0a0">▾</text>
+<circle cx="0" cy="320" r="9" fill="#5ad1ff" opacity="0.22"/>
+<circle cx="0" cy="320" r="6" fill="#5ad1ff"/>
+<text x="18" y="324" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">Frame</text>
+<circle cx="280" cy="320" r="9" fill="#ffe066" opacity="0.22"/>
+<circle cx="280" cy="320" r="6" fill="#ffe066"/>
+<text x="262" y="324" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0" text-anchor="end">Display</text>
+<circle cx="0" cy="348" r="9" fill="#ff8a65" opacity="0.22"/>
+<circle cx="0" cy="348" r="6" fill="#ff8a65"/>
+<text x="18" y="352" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">Controls</text>
+<line x1="8" y1="368.5" x2="272" y2="368.5" stroke="rgba(255,255,255,0.05)"/>
+<text x="8" y="390" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">Expose input…</text>
+<text x="8" y="414" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0" letter-spacing="0.03em">▸ OUTPUT</text>
+<text x="8" y="437" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0" letter-spacing="0.03em">▸ WIRING</text>
+<text x="8" y="460" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0" letter-spacing="0.03em">▸ LAYOUT</text>
+<text x="8" y="483" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0" letter-spacing="0.03em">▸ RENDERING</text>
+<text x="8" y="506" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0" letter-spacing="0.03em">▸ FRAME ROUTE</text>
+<text x="8" y="527" font-family="'JetBrains Mono','Cascadia Mono','Consolas',monospace" font-size="12" fill="#a0a0a0">set default</text>
+<g>
+<rect x="138" y="516.5" width="13" height="13" rx="2.5" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.4)"/>
+</g>
+<rect x="0.5" y="0.5" width="279" height="538" rx="7.5" fill="none" stroke="rgba(255,255,255,0.1)"/>
+</g>
+</svg>

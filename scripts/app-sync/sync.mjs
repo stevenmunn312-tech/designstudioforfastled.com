@@ -10,10 +10,12 @@
 //   src/lib/app-engine/engine.js          the app's evaluator and LED renderers
 //   src/lib/built-in-patterns.json        catalogue of the app's built-in patterns
 //   public/pattern-files/built-in/*.json  one downloadable pattern file each
+//   src/lib/node-reference.json           the app's Node Reference, resolved to text
+//   public/node-cards/**.svg              node cards, example graphs and previews
 //
 // Re-run after the app changes a node, the preview renderer, or its library,
 // so the site keeps rendering exactly what the app renders.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -129,33 +131,63 @@ console.log(`Audio → ${audioOut}`);
 // browser storage when they load.
 const tmpDir = join(siteRoot, "node_modules/.cache/app-sync");
 mkdirSync(tmpDir, { recursive: true });
-const dumpOut = join(tmpDir, "dump-patterns.mjs");
-await build({
-  ...shared,
-  entryPoints: [join(here, "dump-patterns.ts")],
-  outfile: dumpOut,
-  platform: "node",
+
+/** Bundle a dump script for Node and run it once with the given arguments. */
+async function runDump(name, args, options = {}) {
+  const out = join(tmpDir, `${name}.mjs`);
+  await build({ ...shared, entryPoints: [join(here, `${name}.ts`)], outfile: out, platform: "node", ...options });
+  const dom = new JSDOM("", { url: "http://localhost" });
+  Object.assign(globalThis, {
+    window: dom.window,
+    document: dom.window.document,
+    localStorage: dom.window.localStorage,
+    sessionStorage: dom.window.sessionStorage,
+  });
+  process.argv = [process.argv[0], out, ...args];
+  try {
+    await import(pathToFileURL(out).href);
+  } finally {
+    dom.window.close();
+    rmSync(out, { force: true });
+  }
+}
+
+await runDump("dump-patterns", [
+  join(siteRoot, "src/lib/built-in-patterns.json"),
+  join(siteRoot, "public/pattern-files/built-in"),
+], {
   // pattern-runner.ts lazy-loads the browser bundle; the dump hands it the
   // app's modules from source instead, so never pull a second copy in.
   external: ["./engine.js"],
 });
 
-const dom = new JSDOM("", { url: "http://localhost" });
-Object.assign(globalThis, {
-  window: dom.window,
-  document: dom.window.document,
-  localStorage: dom.window.localStorage,
-  sessionStorage: dom.window.sessionStorage,
-});
-process.argv = [
-  process.argv[0],
-  dumpOut,
-  join(siteRoot, "src/lib/built-in-patterns.json"),
-  join(siteRoot, "public/pattern-files/built-in"),
-];
-try {
-  await import(pathToFileURL(dumpOut).href);
-} finally {
-  dom.window.close();
-  rmSync(dumpOut, { force: true });
+// 3. The Node Reference: every article as plain data, and the node cards,
+// example graphs and LED previews the app generates for it
+// (`npm run gen:node-cards` in the app).
+await runDump("dump-node-reference", [join(siteRoot, "src/lib/node-reference.json"), appRoot]);
+
+const cardsFrom = join(appRoot, "public/node-cards");
+const cardsTo = join(siteRoot, "public/node-cards");
+rmSync(cardsTo, { recursive: true, force: true });
+// The example graphs draw the canvas's dot grid as one <circle> per dot,
+// thousands per image. A pattern fill draws the same grid at a tenth the size.
+const DOT = /<circle cx="(\d+)" cy="(\d+)" r="1" fill="(rgba\(255,255,255,0\.04\))"\/>\r?\n/g;
+function compactDotGrid(svg) {
+  const dots = [...svg.matchAll(DOT)];
+  if (dots.length < 2) return svg;
+  const [first] = dots;
+  const step = Number(dots[1][1]) - Number(first[1]);
+  const pattern = `<defs><pattern id="canvas-dots" width="${step}" height="${step}" patternUnits="userSpaceOnUse" x="${Number(first[1]) - step / 2}" y="${Number(first[2]) - step / 2}"><circle cx="${step / 2}" cy="${step / 2}" r="1" fill="${first[3]}"/></pattern></defs>\n<rect width="100%" height="100%" fill="url(#canvas-dots)"/>\n`;
+  let placed = false;
+  return svg.replace(DOT, () => (placed ? "" : ((placed = true), pattern)));
 }
+let cardCount = 0;
+for (const dir of ["", "graphs", "previews"]) {
+  mkdirSync(join(cardsTo, dir), { recursive: true });
+  for (const file of readdirSync(join(cardsFrom, dir)).filter((name) => name.endsWith(".svg"))) {
+    const svg = readFileSync(join(cardsFrom, dir, file), "utf8");
+    writeFileSync(join(cardsTo, dir, file), dir === "graphs" ? compactDotGrid(svg) : svg);
+    cardCount += 1;
+  }
+}
+console.log(`Node cards → ${cardsTo} (${cardCount} files)`);

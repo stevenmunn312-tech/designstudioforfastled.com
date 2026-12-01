@@ -22,6 +22,7 @@ export function SiteFooter() {
         <Link href="/#download">Download</Link>
         <Link href="/patterns">Patterns</Link>
         <Link href="/projects">Projects</Link>
+        <Link href="/nodes">Node Reference</Link>
         <Link href="/tutorials">Tutorials</Link>
         <Link href="/upload">Upload project</Link>
         <Link href="/login">Account</Link>
