@@ -625,9 +625,15 @@ h1, h2, h3, p { margin-top: 0; }
 .manage-badge.is-archived-badge { color: #ff9aa9; border-color: rgba(255,154,169,.32); }
 .manage-badge.status-approved { color: var(--cyan); border-color: rgba(255, 180, 107,.26); }
 .manage-badge.status-rejected { color: #ff9aa9; border-color: rgba(255,154,169,.26); }
-.manage-row-actions { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.manage-row-actions { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
 .manage-row-actions .button { min-height: 32px; padding-inline: 11px; font-size: 10px; gap: 6px; }
-.manage-inline-form { display: flex; align-items: center; gap: 8px; }
+/* Archive and Rescore wrap their button with a status message. Flatten the
+   wrappers into the button row and give the message its own line under it, so
+   a message never moves the buttons. */
+.manage-row-actions .manage-inline-form,
+.manage-row-actions .backfill-row-action { display: contents; }
+.manage-row-actions .review-message,
+.manage-row-actions .backfill-status { order: 1; flex-basis: 100%; margin: 0; text-align: right; }
 .manage-danger { color: #ffd9df; background: rgba(120,22,38,.5); border: 1px solid rgba(255,120,140,.36); }
 .manage-danger:hover { background: rgba(150,26,46,.62); border-color: rgba(255,120,140,.6); }
 .manage-edit { margin-top: 16px; padding-top: 16px; display: grid; gap: 13px; border-top: 1px solid #232d38; }
