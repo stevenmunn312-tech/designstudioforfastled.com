@@ -4,15 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Gauge } from "lucide-react";
 import { sharedPatternGraph } from "@/lib/shared-pattern";
-import { ratePattern } from "@/lib/evaluator/patternRating";
+import { computeStudioScore } from "@/lib/app-engine/studio-score";
 import { createClient } from "@/lib/supabase/client";
 
-// Same grid the site's other offline evaluation passes (generate-preview-clip.ts)
-// use — the site always knows its own capture grid rather than deriving one
-// from a MatrixOutput node the way the app does.
-const GRID = 32;
-
-export function ComputeStudioScoreButton({ patternId, previewUrl }: { patternId: string; previewUrl?: string }) {
+export function ComputeStudioScoreButton({ patternId, title, previewUrl }: { patternId: string; title: string; previewUrl?: string }) {
   const router = useRouter();
   const [status, setStatus] = useState<{ tone: "idle" | "busy" | "error" | "success"; message: string }>({
     tone: "idle",
@@ -32,26 +27,19 @@ export function ComputeStudioScoreButton({ patternId, previewUrl }: { patternId:
       if (!graph) throw new Error("That file did not parse as a shared pattern");
 
       setStatus({ tone: "busy", message: "Scoring…" });
-      // Same safe-by-default boundary as generate-preview-clip.ts: Custom
-      // Formula / Field Formula / Code nodes render blank rather than run,
-      // even for an approved, published pattern. No per-pattern trust UI
-      // exists on the moderator bench, so this never opts in.
-      const rating = await ratePattern(graph.nodes as never, graph.edges as never, {
-        gridW: GRID,
-        gridH: GRID,
-        groups: graph.groups as never,
-      });
-      if ("failed" in rating) throw new Error(rating.error);
+      const result = await computeStudioScore(graph, title);
+      if (!result.scored) throw new Error(`Not scored: ${result.reason}`);
+      const { score } = result;
 
       setStatus({ tone: "busy", message: "Saving…" });
       const supabase = createClient();
       const { error: rpcError } = await supabase.rpc("set_pattern_studio_score", {
         pattern_id: patternId,
-        score: rating.overall,
+        score: score.overall,
       });
       if (rpcError) throw new Error(rpcError.message);
 
-      setStatus({ tone: "success", message: `Studio Score: ${rating.overall} (${rating.verdictLabel}).` });
+      setStatus({ tone: "success", message: `Studio Score: ${score.overall} (${score.verdictLabel}).` });
       router.refresh();
     } catch (error) {
       setStatus({ tone: "error", message: error instanceof Error ? error.message : "Something went wrong." });

@@ -22,7 +22,8 @@ path as the first argument. Commit everything it writes.
 | Output | What it is |
 | --- | --- |
 | `src/lib/app-engine/engine.js` | The app's evaluator (`evaluateGraphFull`) plus its WebGL and 2D LED renderers, bundled with the app's own esbuild. |
-| `src/lib/app-engine/codeSandbox.worker.js` | The app's Code-node sandbox worker, which the engine spawns. |
+| `src/lib/app-engine/rating.js` | The app's Studio Score judgement (`assessPattern`) and trust check (`patternNeedsTrust`), from `rating-entry.ts`. It carries the app's graph diagnostics, which roughly double its size, so only the review page loads it. |
+| `src/lib/app-engine/codeSandbox.worker.js` | The app's Code-node sandbox worker, which both bundles spawn. |
 | `src/lib/app-engine/audio.js` | The app's mic/track analysis (`FastLedAudioAnalyzer`, channel levels). The site's `AudioEngine` captures audio and runs this on every frame, so patterns get the app's full signal: bands, beat, spectrum, channel levels, and the Vibe, Song Structure and Pitch payloads. |
 | `src/lib/built-in-patterns.json` | Catalogue of the app's `BUNDLED_PATTERNS`: title, generated description, tags (category plus "best on" forms) and three accent colours sampled from a render. |
 | `public/pattern-files/built-in/*.fastled-pattern.json` | One file per built-in pattern, in the same `{ name, subgraph, groups }` shape the app's share produces. The preview fetches it and visitors download it. |
@@ -30,11 +31,12 @@ path as the first argument. Commit everything it writes.
 | `src/lib/node-reference.json` | The app's Help › Node Reference for every node in `NODE_LIBRARY`: overview, set-up steps, parts, port and property copy with defaults, and the example's title, path and explanation, resolved to plain text. `/nodes` renders it. `dump-node-reference.ts` mirrors the formatting helpers in the app's `HelpModal/NodeReference.tsx`; keep them in step. |
 | `public/node-cards/**.svg` | The node cards, example graphs and LED previews the app generates with `npm run gen:node-cards`. Regenerate them in the app first when its reference changes. The copy replaces each graph's per-dot canvas grid with a pattern fill, which cuts the graphs from about 48 MB to 16 MB. |
 
-The script only bundles the exports listed in `scripts/app-sync/engine-entry.ts`.
-`src/lib/app-engine/engine.d.ts` types them by hand, so update both together.
-The app's `state/graphStore` is replaced with `graph-store-stub.ts`: it is the
-editor's whole project store, and the evaluator reads only two empty-for-a-pattern
-fields from it.
+The script only bundles the exports listed in `scripts/app-sync/engine-entry.ts`
+and `rating-entry.ts`. `engine.d.ts` and `rating.d.ts` type them by hand, so
+update each pair together. The app's `state/graphStore` is replaced with
+`graph-store-stub.ts`: it is the editor's whole project store. The evaluator
+reads only two empty-for-a-pattern fields from it, and the graph diagnostics
+read the root graph, which a shared pattern does not have.
 
 ## How the site uses it
 
@@ -58,13 +60,22 @@ fields from it.
 - The gallery lists published community uploads first, then the built-ins in the
   app's library order.
 
+- The moderator Studio Score (`studio-score.ts`) runs the app's own
+  `assessPattern`: the same displays, audio scenarios and criteria as the app's
+  Pattern Insights. Shared files carry no "best on" tags, so uploads are judged
+  on a matrix. A pattern with Formula, Expression or Code nodes is not scored,
+  because the moderator bench never runs them.
+- The clip backfill (`generate-preview-clip.ts`) captures through a pattern
+  runner and the engine's renderers.
+
 ## Not yet on the app engine
 
-`src/lib/evaluator/` is the older hand-vendored copy. Three things still use it:
+`src/lib/evaluator/` is the older hand-vendored copy. Two things still use it:
 
-- the moderator Studio Score (`patternRating.ts`);
-- the clip backfill (`generate-preview-clip.ts`);
-- the dev-only hero-loop renderer.
+- the dev-only hero-loop renderer (`src/lib/hero-loop/`), tuned for the
+  committed hero video, so moving it means re-tuning and re-rendering that;
+- `evaluateSharedPattern.ts`'s `patternNeedsTrust`, which the gallery needs
+  before the engine has loaded. Keep its list in step with the app's.
 
-Moving them onto `engine.js` would let that directory shrink to the audio
-analysis code.
+The site's audio engine and spectrum modes, and the shared node and graph
+types, also live there.

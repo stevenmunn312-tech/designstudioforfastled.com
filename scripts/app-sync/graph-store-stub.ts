@@ -8,3 +8,9 @@
 export const useGraphStore = {
   getState: () => ({ displayDocuments: {}, graphs: [] }),
 };
+
+// The Studio Score bundle (rating.js) also carries the app's graph
+// diagnostics, whose hardware checks read the editor's root graph. A shared
+// pattern has none: it is judged as a group.
+export const rootGraphNodes = () => [];
+export const rootGraphEdges = () => [];

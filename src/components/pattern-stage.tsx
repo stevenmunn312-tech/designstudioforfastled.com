@@ -1,24 +1,36 @@
 "use client";
 
 import { Lock, Pause, Play } from "lucide-react";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import type { Pattern } from "@/lib/patterns";
 import { tagKeys } from "@/lib/pattern-tags";
 import { patternNeedsTrust } from "@/lib/evaluator/evaluateSharedPattern";
-import { isAudioReactiveSubgraph } from "@/lib/evaluator/patternRating";
+import { loadEngine } from "@/lib/app-engine/pattern-runner";
 import { useAudioDock } from "@/lib/audio-dock";
 import { usePatternGraph, type LoadedGraph } from "@/lib/use-pattern-graph";
 import { LivePatternCanvas } from "./live-pattern-canvas";
 import { PatternStageDeck } from "./pattern-stage-deck";
 
-/** Whether the pattern's actual graph content is audio-reactive, checking
+/** The graph whose content the app's engine judged audio-reactive, checking
  *  nested groups too — independent of the "Audio Reactive" tag, which an
  *  uploader can simply forget to add (the tag alone used to gate the mic
- *  control, hiding it for genuinely audio-reactive but untagged patterns). */
-function graphIsAudioReactive(graph: LoadedGraph | null): boolean {
-  if (!graph) return false;
-  if (isAudioReactiveSubgraph(graph.nodes)) return true;
-  return Object.values(graph.groups).some((group) => isAudioReactiveSubgraph(group.nodes));
+ *  control, hiding it for genuinely audio-reactive but untagged patterns). The
+ *  preview loads the engine anyway, so asking it costs nothing extra. */
+function useAudioReactiveGraph(graph: LoadedGraph | null): LoadedGraph | null {
+  const [reactive, setReactive] = useState<LoadedGraph | null>(null);
+  useEffect(() => {
+    if (!graph) return;
+    let live = true;
+    void loadEngine().then((engine) => {
+      const judged = engine.isAudioReactiveSubgraph(graph.nodes)
+        || Object.values(graph.groups).some((group) => engine.isAudioReactiveSubgraph(group.nodes));
+      if (live && judged) setReactive(graph);
+    });
+    return () => {
+      live = false;
+    };
+  }, [graph]);
+  return reactive;
 }
 
 /** Viewport top of the stage when a step arrow was clicked, waiting for the
@@ -73,7 +85,8 @@ export function PatternStage({
   const overrideRef = dock?.overrideRef;
 
   const needsTrust = graph ? patternNeedsTrust(graph.nodes, graph.groups) : false;
-  const audioReactive = tagKeys(pattern.tags).includes("audio-reactive") || graphIsAudioReactive(graph);
+  const reactiveGraph = useAudioReactiveGraph(graph);
+  const audioReactive = tagKeys(pattern.tags).includes("audio-reactive") || (graph !== null && reactiveGraph === graph);
   const waitingForAudio = audioReactive && graph !== null && !dock?.analysisLive;
 
   return (

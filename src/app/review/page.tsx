@@ -258,7 +258,7 @@ export default async function ReviewPage() {
               {missingScorePatterns.map((pattern) => (
                 <li key={pattern.id}>
                   <span>{pattern.title}</span>
-                  <ComputeStudioScoreButton patternId={pattern.id} previewUrl={pattern.previewUrl} />
+                  <ComputeStudioScoreButton patternId={pattern.id} title={pattern.title} previewUrl={pattern.previewUrl} />
                 </li>
               ))}
             </ul>
