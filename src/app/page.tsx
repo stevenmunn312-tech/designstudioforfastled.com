@@ -146,7 +146,7 @@ export default async function Home() {
           <div className="shell home-download-grid">
             <div>
               <h2 id="home-download-title" className="home-section-title">Download v{version}.</h2>
-              <p className="home-download-lede">Released {appRelease.releasedOn}. On Windows, install it from the Microsoft Store. The other builds are portable: unpack and run, no installer.</p>
+              <p className="home-download-lede">Released {appRelease.releasedOn}. {appRelease.storeIsCurrent ? "On Windows, install it from the Microsoft Store. The other builds are portable: unpack and run, no installer." : `The builds are portable: unpack and run, no installer. The Microsoft Store still offers v${appRelease.storeVersion} until the new version passes Store review.`}</p>
               {detectedTarget && (
                 <a className="button button-primary" href={detectedTarget.url}>
                   <Download size={18} aria-hidden="true" /> v{version} for {detectedTarget.label}
