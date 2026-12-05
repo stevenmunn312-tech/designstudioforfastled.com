@@ -1,7 +1,7 @@
 const REPO = "stevenmunn312-tech/Design-Studio-for-FastLED";
 const VERSION = "1.1.0";
 // The Store submission follows the GitHub release; until it does, the Store serves an older version.
-const STORE_VERSION: string = "1.0.4";
+const STORE_VERSION: string = "1.1.0";
 const STORE_URL = "https://apps.microsoft.com/detail/9NS90B1TWTC9";
 const RELEASE_BASE = `https://github.com/${REPO}/releases/download/v${VERSION}`;
 const WINDOWS_ZIP_URL = `${RELEASE_BASE}/DesignStudioForFastLED-${VERSION}-windows-x86_64.zip`;
