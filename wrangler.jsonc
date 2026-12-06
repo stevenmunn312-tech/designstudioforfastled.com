@@ -5,8 +5,10 @@
   "main": "./custom-worker.ts",
   "compatibility_date": "2026-08-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "workers_dev": true,
-  "preview_urls": true,
+  // Serve only on the custom domain. The public workers.dev address let a
+  // crawler bypass the domain and exhaust the free plan's CPU limit.
+  "workers_dev": false,
+  "preview_urls": false,
   "routes": [
     { "pattern": "designstudioforfastled.com", "custom_domain": true }
   ],
