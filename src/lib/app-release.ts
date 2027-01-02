@@ -1,5 +1,5 @@
 const REPO = "stevenmunn312-tech/Design-Studio-for-FastLED";
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 // The Store submission follows the GitHub release; until it does, the Store serves an older version.
 const STORE_VERSION: string = "1.2.0";
 const STORE_URL = "https://apps.microsoft.com/detail/9NS90B1TWTC9";
@@ -17,14 +17,14 @@ export const appRelease = {
   version: VERSION,
   storeVersion: STORE_VERSION,
   storeIsCurrent: STORE_VERSION === VERSION,
-  releasedOn: "December 27, 2026",
+  releasedOn: "January 2, 2027",
   releasesUrl: `https://github.com/${REPO}/releases`,
   releaseUrl: `https://github.com/${REPO}/releases/tag/v${VERSION}`,
   sourceUrl: `https://github.com/${REPO}`,
   highlights: [
-    "54 more patterns: 21 calm scenes, and 33 that follow music, including three small games written in a single Code node.",
-    "ESP-NOW Input (experimental) takes a number from your own sketch on another ESP32, and Text and Clock Display draw in your own bitmap fonts.",
-    "Many fixes that stop work being lost, and Flash Blink to check a board, cable and port before you wire anything.",
+    "Control your LEDs from a phone page you design yourself, with dials, several screens and live readings, or from Home Assistant (experimental).",
+    "Upload to an ESP32 or ESP8266 over Wi-Fi, or export the design as a PlatformIO project (both experimental).",
+    "Many bundled patterns retuned to follow the music more clearly, and about 300 fixes.",
   ],
 
 };
