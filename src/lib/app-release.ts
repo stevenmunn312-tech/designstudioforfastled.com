@@ -22,8 +22,8 @@ export const appRelease = {
   releaseUrl: `https://github.com/${REPO}/releases/tag/v${VERSION}`,
   sourceUrl: `https://github.com/${REPO}`,
   highlights: [
-    "Control your LEDs from a phone page you design yourself, with dials, several screens and live readings, or from Home Assistant (experimental).",
-    "Upload to an ESP32 or ESP8266 over Wi-Fi, or export the design as a PlatformIO project (both experimental).",
+    "Control your LEDs from a phone page you design yourself, with dials, several screens and live readings, or from Home Assistant.",
+    "Upload to an ESP32 or ESP8266 over Wi-Fi, or export the design as a PlatformIO project.",
     "Many bundled patterns retuned to follow the music more clearly, and about 300 fixes.",
   ],
 
